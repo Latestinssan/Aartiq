@@ -1,3 +1,2 @@
-• Prontidão para Android 16 (API 36) e ícones adaptativos.
-• Solicitação de permissões sob demanda apenas ao usar cada recurso.
-• Acesso direto à Política de Privacidade no app e melhorias de estabilidade.
+• Fixed Android launcher icon background/outline for a clean look on all devices.
+• Stability and performance improvements.

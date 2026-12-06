@@ -1,3 +1,2 @@
-• Compatibilidad mejorada con Android 16 (API 36) e iconos adaptativos.
-• Solicitud de permisos contextual al usar el escáner QR o búsqueda por voz.
-• Acceso directo en la app a la Política de privacidad y mejoras de estabilidad.
+• Fixed Android launcher icon background/outline for a clean look on all devices.
+• Stability and performance improvements.

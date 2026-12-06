@@ -1,3 +1,2 @@
-• Optimierung für Android 16 (API 36) und adaptive App-Symbole.
-• Kontextbezogene Berechtigungsabfragen statt Start-Popups.
-• Direkter Link zur Datenschutzerklärung und Stabilitätsverbesserungen.
+• Fixed Android launcher icon background/outline for a clean look on all devices.
+• Stability and performance improvements.

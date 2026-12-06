@@ -1,3 +1,2 @@
-• Android 16 (API 36) संगतता और अडेप्टिव ऐप आइकन जोड़े गए।
-• स्टार्टअप पर अनावश्यक परमिशन पॉपअप हटाकर आवश्यकता अनुसार परमिशन लागू की गई।
-• ऐप के अंदर गोपनीयता नीति लिंक और सिंक स्थिरता में सुधार।
+• Fixed Android launcher icon background/outline for a clean look on all devices.
+• Stability and performance improvements.

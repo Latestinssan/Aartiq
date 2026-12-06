@@ -1,0 +1,2 @@
+• Fixed Android launcher icon background/outline for a clean look on all devices.
+• Stability and performance improvements.

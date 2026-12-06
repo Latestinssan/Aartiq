@@ -1,3 +1,2 @@
-• دعم Android 16 (API 36) وإضافة أيقونة تطبيق متكيفة.
-• طلب الأذونات عند الحاجة فقط بدلاً من طلبها عند بدء التشغيل.
-• إضافة رابط مباشر لسياسة الخصوصية داخل التطبيق وتحسين الاستقرار.
+• Fixed Android launcher icon background/outline for a clean look on all devices.
+• Stability and performance improvements.
