@@ -1,0 +1,3 @@
+• Optimierung für Android 16 (API 36) und adaptive App-Symbole.
+• Kontextbezogene Berechtigungsabfragen statt Start-Popups.
+• Direkter Link zur Datenschutzerklärung und Stabilitätsverbesserungen.

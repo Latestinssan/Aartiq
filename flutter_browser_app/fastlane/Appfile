@@ -1,0 +1,7 @@
+# Google Play Service Account JSON key.
+# Set SUPPLY_JSON_KEY=/path/to/key.json or place the downloaded key at:
+#   flutter_browser_app/fastlane/play-service-account.json
+# (Expected service account: macbook@cometai-f0bf7.iam.gserviceaccount.com)
+json_key_file(ENV["SUPPLY_JSON_KEY"] || File.expand_path("play-service-account.json", __dir__))
+
+package_name("com.aartiq")

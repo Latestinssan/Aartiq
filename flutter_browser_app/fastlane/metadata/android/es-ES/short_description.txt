@@ -1,0 +1,1 @@
+Navegador móvil con bloqueo de anuncios, sync de escritorio y huella.

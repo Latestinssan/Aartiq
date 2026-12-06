@@ -1,0 +1,1 @@
+Navegador móvel com bloqueador de anúncios, sync desktop e trava biométrica.

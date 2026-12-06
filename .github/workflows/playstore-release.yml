@@ -1,0 +1,122 @@
+name: Google Play Store Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Google Play track"
+        required: true
+        default: "internal"
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      metadata_only:
+        description: "Upload metadata and screenshots only (skip AAB)"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  deploy-play-store:
+    name: Deploy to Google Play
+    runs-on: ubuntu-latest
+    environment: Production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Setup Ruby & Fastlane
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install Fastlane
+        working-directory: flutter_browser_app
+        run: bundle install
+
+      - name: Install Flutter dependencies
+        working-directory: flutter_browser_app
+        run: flutter pub get
+
+      - name: Write google-services.json
+        shell: bash
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::GOOGLE_SERVICES_JSON secret is missing"
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > flutter_browser_app/android/app/google-services.json
+
+      - name: Decode upload keystore & key.properties
+        if: ${{ !inputs.metadata_only }}
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | sed 's/-----BEGIN CERTIFICATE-----//g' | sed 's/-----END CERTIFICATE-----//g' | tr -d '\n\r' | base64 -d > flutter_browser_app/android/app/upload-keystore.jks
+          {
+            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+            echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "storeFile=upload-keystore.jks"
+          } > flutter_browser_app/android/key.properties
+
+      - name: Build signed Android App Bundle
+        if: ${{ !inputs.metadata_only }}
+        working-directory: flutter_browser_app
+        env:
+          JAVA_TOOL_OPTIONS: "-Xmx4096m"
+          PLAY_RELEASE: "true"
+        run: flutter build appbundle --release
+
+      - name: Write Play Console Service Account JSON
+        shell: bash
+        env:
+          PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_STORE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::PLAY_STORE_SERVICE_ACCOUNT_JSON secret is missing (for macbook@cometai-f0bf7.iam.gserviceaccount.com)"
+            exit 1
+          fi
+          printf '%s' "$PLAY_STORE_SERVICE_ACCOUNT_JSON" > flutter_browser_app/fastlane/play-service-account.json
+
+      - name: Upload to Google Play via Fastlane
+        working-directory: flutter_browser_app
+        run: |
+          if [ "${{ inputs.metadata_only }}" = "true" ]; then
+            bundle exec fastlane metadata
+          else
+            bundle exec fastlane ${{ inputs.track }} skip_build:true
+          fi
+
+      - name: Cleanup secrets
+        if: always()
+        run: |
+          rm -f flutter_browser_app/fastlane/play-service-account.json
+          rm -f flutter_browser_app/android/key.properties
+          rm -f flutter_browser_app/android/app/upload-keystore.jks
+          rm -f flutter_browser_app/android/app/google-services.json

@@ -1,0 +1,1 @@
+Navigateur mobile avec bloqueur de pub, sync bureau et validation biométrique.

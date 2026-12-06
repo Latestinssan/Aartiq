@@ -1,0 +1,14 @@
+Aartiq ist ein quelloffener, datenschutzfreundlicher Mobilbrowser und KI-Begleiter für schnelles Surfen und sichere Desktop-Steuerung.
+
+Surfe werbefrei mit integriertem Ad-Blocker, intelligenter URL-Vorhersage, Tab-Verwaltung, Lesezeichen und PDF-Viewer – oder kopple Aartiq Desktop, um Sitzungen zu synchronisieren und sensible KI-Aktionen direkt am Smartphone freizugeben.
+
+HAUPTFUNKTIONEN
+• Schneller Mobilbrowser: Integrierter Werbeblocker, URL-Vorschläge, frei wählbare Suchmaschinen (Google, DuckDuckGo, Bing, Yahoo, Ecosia) und dunkle Designs.
+• Zweistufige Sicherheitsfreigabe: Bestätige kritische Desktop- und Shell-Aktionen per 6-stelliger Master-PIN (Android Keystore) plus Fingerabdruck oder Bildschirmsperre.
+• Live-Sitzungssynchronisierung: Verfolge aktive Tabs, laufende KI-Aufgaben, Verlauf und Risikoprotokolle in Echtzeit.
+• Lokale WLAN- & Cloud-Synchronisierung: Blitzschnelle QR-Kopplung im lokalen Netzwerk oder sicherer Abgleich über dein Google-Konto.
+• KI-Chat & Fernsteuerung: Teile Texte oder Bilder direkt mit Aartiq KI und steuere Desktop-Abläufe bequem mobil.
+• Startbildschirm-Widget & Entwicklertools: Direkte Web-, Sprach- und KI-Suche sowie PDF-Betrachter und Konsole.
+• Open Source & werbefrei: Apache-2.0-Lizenz, Gastmodus und keinerlei Werbe-Tracker.
+
+Datenschutzerklärung: https://aartiq.ponsrischool.in/privacy

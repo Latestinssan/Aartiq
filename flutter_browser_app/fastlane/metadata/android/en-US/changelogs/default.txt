@@ -1,0 +1,4 @@
+• Improved Play Store readiness with Android 16 (API 36) target compliance and adaptive launcher icons.
+• Deferred runtime permission prompts until features like QR scanning or voice search are used.
+• Added direct in-app access to the Privacy Policy and official Aartiq website.
+• Stability and sync performance improvements across Android devices.

@@ -47,7 +47,32 @@ class _ProjectInfoPopupState extends State<ProjectInfoPopup> {
             WebViewTab(
               key: GlobalKey(),
               webViewModel: WebViewModel(
-                url: WebUri("https://browser.ponsrischool.in"),
+                url: WebUri("https://aartiq.ponsrischool.in"),
+              ),
+            ),
+          );
+          Navigator.pop(context);
+        },
+      ),
+      const SizedBox(height: 10),
+      ElevatedButton.icon(
+        icon: const Icon(Icons.privacy_tip_outlined, size: 28.0, color: Color(0xFF00E5FF)),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.white.withOpacity(0.05),
+          side: const BorderSide(color: Colors.white24),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        ),
+        label: const Text(
+          "Privacy Policy",
+          style: TextStyle(color: Colors.white),
+        ),
+        onPressed: () {
+          final windowModel = Provider.of<WindowModel>(context, listen: false);
+          windowModel.addTab(
+            WebViewTab(
+              key: GlobalKey(),
+              webViewModel: WebViewModel(
+                url: WebUri("https://aartiq.ponsrischool.in/privacy"),
               ),
             ),
           );

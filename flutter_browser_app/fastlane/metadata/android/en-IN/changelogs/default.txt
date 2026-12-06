@@ -1,0 +1,3 @@
+• Android 16 (API 36) readiness, adaptive icon, and Play Store release polish.
+• On-demand permission requests instead of startup prompts.
+• Added in-app Privacy Policy link and stability fixes.

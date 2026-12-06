@@ -1,0 +1,3 @@
+• Prise en charge d'Android 16 (API 36) et icônes adaptatives.
+• Demande des autorisations uniquement lors de l'utilisation des fonctions concernées.
+• Ajout du lien vers la politique de confidentialité et améliorations de stabilité.

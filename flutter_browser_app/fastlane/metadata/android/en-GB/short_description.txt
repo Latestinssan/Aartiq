@@ -1,0 +1,1 @@
+Permission-first mobile browser with ad-blocking, desktop sync & biometrics.

@@ -1,0 +1,4 @@
+• Improved Android 16 (API 36) compatibility and adaptive launcher icons.
+• Contextual runtime permission prompts for camera, microphone, and storage.
+• Added direct in-app access to the Privacy Policy and official website.
+• General stability and session sync improvements.

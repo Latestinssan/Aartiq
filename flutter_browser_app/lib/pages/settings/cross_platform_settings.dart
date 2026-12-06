@@ -618,7 +618,7 @@ class _CrossPlatformSettingsState extends State<CrossPlatformSettings> {
           ),
         ),
         title: const Text("Aartiq Official Website"),
-        subtitle: const Text("https://browser.ponsrischool.in"),
+        subtitle: const Text("https://aartiq.ponsrischool.in"),
         trailing: const Icon(Icons.open_in_new, color: Color(0xFF00E5FF)),
         onTap: () {
           final windowModel = Provider.of<WindowModel>(context, listen: false);
@@ -626,7 +626,33 @@ class _CrossPlatformSettingsState extends State<CrossPlatformSettings> {
             WebViewTab(
               key: GlobalKey(),
               webViewModel: WebViewModel(
-                url: WebUri("https://browser.ponsrischool.in"),
+                url: WebUri("https://aartiq.ponsrischool.in"),
+              ),
+            ),
+          );
+        },
+      ),
+      ListTile(
+        leading: Container(
+          height: 35,
+          width: 35,
+          margin: const EdgeInsets.only(top: 6.0, left: 6.0),
+          child: const Icon(
+            Icons.privacy_tip_outlined,
+            size: 28,
+            color: Color(0xFF00E5FF),
+          ),
+        ),
+        title: const Text("Privacy Policy"),
+        subtitle: const Text("https://aartiq.ponsrischool.in/privacy"),
+        trailing: const Icon(Icons.open_in_new, color: Color(0xFF00E5FF)),
+        onTap: () {
+          final windowModel = Provider.of<WindowModel>(context, listen: false);
+          windowModel.addTab(
+            WebViewTab(
+              key: GlobalKey(),
+              webViewModel: WebViewModel(
+                url: WebUri("https://aartiq.ponsrischool.in/privacy"),
               ),
             ),
           );

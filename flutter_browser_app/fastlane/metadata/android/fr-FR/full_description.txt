@@ -1,0 +1,14 @@
+Aartiq est un navigateur mobile open source axé sur la confidentialité et un compagnon IA conçu pour une navigation fluide et un contrôle sécurisé de votre ordinateur.
+
+Naviguez sans encombrement grâce au bloqueur de publicités intégré, aux suggestions d'URL, aux onglets multiples, aux favoris et au lecteur PDF — ou associez Aartiq Desktop pour synchroniser vos sessions et approuver les actions sensibles depuis votre mobile.
+
+FONCTIONNALITÉS CLÉS
+• Navigateur rapide et épuré : Bloqueur de publicités intégré, prédiction d'URL, choix du moteur de recherche (Google, DuckDuckGo, Bing, Yahoo, Ecosia) et thèmes sombres.
+• Double validation sécurisée : Autorisez les actions IA ou système sensibles sur ordinateur via un code PIN maître à 6 chiffres (Android Keystore) et la biométrie Android.
+• Synchronisation de session en direct : Suivez les onglets actifs, les tâches en cours, l'historique et les journaux d'autorisation en temps réel.
+• Synchronisation Wi-Fi locale et Cloud : Appairage instantané par QR code sur réseau local ou synchronisation sécurisée via votre compte Google.
+• Chat IA et contrôle à distance : Partagez du texte ou des images vers Aartiq IA et pilotez vos workflows bureautiques à distance.
+• Widget d'accueil et lecteur PDF : Recherche web, commande vocale et chat IA accessibles dès l'écran d'accueil.
+• Open source et sans publicité : Sous licence Apache 2.0, avec mode Invité et sans traceurs publicitaires.
+
+Politique de confidentialité : https://aartiq.ponsrischool.in/privacy

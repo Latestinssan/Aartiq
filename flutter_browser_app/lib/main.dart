@@ -11,7 +11,6 @@ import 'package:flutter_browser/models/window_model.dart';
 import 'package:flutter_browser/util.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:sqflite/sqflite.dart';
@@ -178,12 +177,6 @@ void main(List<String> args) async {
 
   if (Util.isMobile()) {
     await FlutterDownloader.initialize(debug: kDebugMode);
-  }
-
-  if (Util.isMobile()) {
-    await Permission.camera.request();
-    await Permission.microphone.request();
-    await Permission.storage.request();
   }
 
   try {

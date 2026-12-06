@@ -1,0 +1,107 @@
+opt_out_usage
+
+default_platform(:android)
+
+platform :android do
+  desc "Verify Play Console service account credentials"
+  lane :check_auth do
+    key_path = ENV["SUPPLY_JSON_KEY"] || File.expand_path("play-service-account.json", __dir__)
+    UI.user_error!("Missing Play Console service account JSON at #{key_path}") unless File.exist?(key_path)
+
+    sh("fastlane run validate_play_store_json_key json_key:#{key_path}")
+  end
+
+  desc "Build release AAB (requires android/key.properties or AARTIQ_KEYSTORE_* env vars)"
+  lane :build_aab do
+    Dir.chdir("..") do
+      sh("PLAY_RELEASE=true flutter build appbundle --release")
+    end
+  end
+
+  desc "Upload localized store metadata, graphics, and screenshots (no binary)"
+  lane :metadata do
+    require "supply"
+
+    key_path = ENV["SUPPLY_JSON_KEY"] || File.expand_path("play-service-account.json", __dir__)
+    meta_dir = File.expand_path("metadata/android", __dir__)
+
+    Supply.config = FastlaneCore::Configuration.create(
+      Supply::Options.available_options,
+      {
+        package_name: "com.aartiq",
+        json_key: key_path,
+        metadata_path: meta_dir,
+        skip_upload_apk: true,
+        skip_upload_aab: true,
+        skip_upload_changelogs: true,
+        skip_upload_metadata: false,
+        skip_upload_images: false,
+        skip_upload_screenshots: false
+      }
+    )
+
+    uploader = Supply::Uploader.new
+    client = uploader.send(:client)
+    client.begin_edit(package_name: "com.aartiq")
+    begin
+      q = Queue.new
+      worker = uploader.send(:create_meta_upload_worker)
+      langs = uploader.send(:all_languages).reject { |l| l.start_with?(".") }
+      UI.message("Uploading store listing & assets for #{langs.size} locales: #{langs.join(', ')}")
+      worker.batch_enqueue(langs.map { |lang| Supply::Uploader::UploadJob.new(lang, nil, q) })
+      worker.start
+      UI.message("Committing edit to Google Play Console...")
+      client.commit_current_edit!
+      UI.success("Successfully uploaded all #{langs.size} localized Play Store listings and graphics!")
+    rescue => e
+      client.abort_current_edit rescue nil
+      raise e
+    end
+  end
+
+  desc "Build signed AAB and upload to Google Play Internal Testing track"
+  lane :internal do |options|
+    aab_path = File.expand_path("../build/app/outputs/bundle/release/app-release.aab", __dir__)
+    build_aab unless options[:skip_build] && File.exist?(aab_path)
+    upload_to_play_store(
+      track: "internal",
+      aab: aab_path,
+      skip_upload_apk: true,
+      skip_upload_metadata: false,
+      skip_upload_changelogs: false,
+      skip_upload_images: false,
+      skip_upload_screenshots: false
+    )
+  end
+
+  desc "Build signed AAB and upload to Google Play Open/Closed Beta track"
+  lane :beta do |options|
+    aab_path = File.expand_path("../build/app/outputs/bundle/release/app-release.aab", __dir__)
+    build_aab unless options[:skip_build] && File.exist?(aab_path)
+    upload_to_play_store(
+      track: "beta",
+      aab: aab_path,
+      skip_upload_apk: true,
+      skip_upload_metadata: false,
+      skip_upload_changelogs: false,
+      skip_upload_images: false,
+      skip_upload_screenshots: false
+    )
+  end
+
+  desc "Build signed AAB and upload to Google Play Production track"
+  lane :production do |options|
+    aab_path = File.expand_path("../build/app/outputs/bundle/release/app-release.aab", __dir__)
+    build_aab unless options[:skip_build] && File.exist?(aab_path)
+    upload_to_play_store(
+      track: "production",
+      rollout: (options[:rollout] || "1.0").to_s,
+      aab: aab_path,
+      skip_upload_apk: true,
+      skip_upload_metadata: false,
+      skip_upload_changelogs: false,
+      skip_upload_images: false,
+      skip_upload_screenshots: false
+    )
+  end
+end

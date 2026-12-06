@@ -63,14 +63,22 @@ android {
                 keyPassword keystoreProperties['keyPassword']
                 storeFile file(keystoreProperties['storeFile'])
                 storePassword keystoreProperties['storePassword']
+            } else if (System.getenv('AARTIQ_KEYSTORE_PATH')) {
+                keyAlias System.getenv('AARTIQ_KEY_ALIAS')
+                keyPassword System.getenv('AARTIQ_KEY_PASSWORD')
+                storeFile file(System.getenv('AARTIQ_KEYSTORE_PATH'))
+                storePassword System.getenv('AARTIQ_KEYSTORE_PASSWORD')
             }
         }
     }
 
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists() && keystoreProperties.containsKey('storeFile')) {
+            def hasReleaseSigning = (keystorePropertiesFile.exists() && keystoreProperties.containsKey('storeFile')) || System.getenv('AARTIQ_KEYSTORE_PATH') != null
+            if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
+            } else if (System.getenv('PLAY_RELEASE') == 'true') {
+                throw new GradleException("PLAY_RELEASE=true requires android/key.properties or AARTIQ_KEYSTORE_* environment variables.")
             } else {
                 signingConfig signingConfigs.debug
                 logger.lifecycle("""

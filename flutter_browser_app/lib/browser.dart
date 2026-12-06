@@ -230,21 +230,27 @@ class _BrowserState extends State<Browser> with SingleTickerProviderStateMixin {
               }
             }
           },
-          child: Scaffold(
-              appBar: BrowserAppBar(), 
-              body: Stack(
-                children: [
-                  _buildWebViewTabsContent(),
-                  if (_showCopiedBanner && _copiedText != null)
-                    Positioned(
-                      bottom: 100,
-                      left: 20,
-                      right: 20,
-                      child: _buildClipboardBanner(),
-                    ),
-                ],
+          child: ColoredBox(
+            color: Colors.black,
+            child: SafeArea(
+              bottom: false,
+              child: Scaffold(
+                appBar: BrowserAppBar(),
+                body: Stack(
+                  children: [
+                    _buildWebViewTabsContent(),
+                    if (_showCopiedBanner && _copiedText != null)
+                      Positioned(
+                        bottom: 100,
+                        left: 20,
+                        right: 20,
+                        child: _buildClipboardBanner(),
+                      ),
+                  ],
+                ),
               ),
             ),
+          ),
         ));
   }
 

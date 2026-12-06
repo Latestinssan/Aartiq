@@ -181,6 +181,7 @@ flutter_browser_app/macos/GoogleService-Info.plist
 flutter_browser_app/android/key.properties
 flutter_browser_app/android/app/upload-keystore.jks
 flutter_browser_app/android/app/keystore-base64.txt
+**/play-service-account.json
 *keystore-base64*.txt
 **/*.jks
 **/*.keystore
@@ -208,3 +209,4 @@ TODO.md
 # Duplicate assets (source copies live in aartiq-browser/assets/)
 /icon.ico
 /icon.png
+flutter_browser_app/fastlane/report.xml
