@@ -3,7 +3,10 @@
 L'IA peut répondre. Mais répondre n'est pas agir.
 L'avenir n'est pas une IA qui agit sans vous, mais une IA qui sait quand agir — et quand demander.
 
-Aartiq™ est un navigateur mobile open source et un compagnon IA fondé sur un principe clair : Planifier → Expliquer → Demander → Exécuter. Vos fichiers, votre appareil et vos données vous appartiennent.
+Donner plus de pouvoir à l'IA crée une plus grande responsabilité. Vos fichiers, votre appareil et vos données vous appartiennent. Aartiq™ suit une règle simple : Planifier → Expliquer → Demander → Exécuter.
+
+1 CM — L'ESPACE ENTRE CAPACITÉ ET AUTORITÉ
+Parfois un système peut franchir une limite. Aartiq choisit de ne pas le faire.
 
 FONCTIONNALITÉS CLÉS
 • Approbation avant action : Les tâches sensibles sont classées par niveau de risque (CRITICAL, HIGH, MEDIUM, LOW) et bloquées sans votre accord.
@@ -12,7 +15,10 @@ FONCTIONNALITÉS CLÉS
 • Synchronisation temps réel & QR : Appairage QR sur Wi-Fi local ou synchronisation chiffrée de bout en bout via votre compte Google.
 • Chat IA & Widget d'accueil : Partagez textes ou images vers Aartiq IA et lancez vos recherches depuis l'écran d'accueil.
 
-Aartiq™ — Pour les questions qui comptent.
-L'espace entre la capacité et l'autorité.
+NÉ D'UNE QUESTION
+Aartiq a commencé avec un étudiant, un ordinateur d'école publique (Intel i5, 8 Go de RAM) et une question. Certaines questions changent la façon dont les ordinateurs doivent se comporter.
 
+Créé par Latestinssan (Preet Patel) · Disponible sur Windows, macOS, Linux et Android.
 Politique de confidentialité : https://aartiq.ponsrischool.in/privacy
+
+Aartiq™ — Pour les questions qui comptent.

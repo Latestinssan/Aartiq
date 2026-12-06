@@ -3,7 +3,10 @@
 KI kann antworten. Aber antworten ist nicht dasselbe wie handeln.
 Die Zukunft gehört keiner KI, die ohne dich handelt – sondern einer KI, die weiß, wann sie handeln und wann sie fragen muss.
 
-Aartiq™ ist ein quelloffener Mobilbrowser und KI-Begleiter nach einem klaren Prinzip: Planen → Erklären → Fragen → Ausführen. Deine Dateien, dein Gerät und deine Daten gehören dir.
+Mehr Fähigkeiten für KI bedeuten größere Verantwortung. Deine Dateien, dein Gerät und deine Daten gehören dir. Aartiq™ folgt einer klaren Regel: Planen → Erklären → Fragen → Ausführen.
+
+1 CM — DER RAUM ZWISCHEN FÄHIGKEIT UND AUTORITÄT
+Manchmal könnte ein System eine Grenze überschreiten. Aartiq entscheidet sich dagegen.
 
 WICHTIGE FUNKTIONEN
 • Permission-First & Fail-Closed: Sensible Aktionen werden nach Risiko eingestuft (CRITICAL, HIGH, MEDIUM, LOW) und laufen niemals ohne deine Freigabe.
@@ -12,7 +15,10 @@ WICHTIGE FUNKTIONEN
 • Live-Sitzungssync & QR-Kopplung: Blitzschnell per QR im lokalen WLAN oder Ende-zu-Ende-verschlüsselt über dein Google-Konto.
 • KI-Chat & Startbildschirm-Widget: Texte oder Bilder direkt an Aartiq KI senden und Suche, Sprache oder KI direkt starten.
 
-Aartiq™ — Für die Fragen, die zählen.
-Der Raum zwischen Fähigkeit und Autorität.
+AUS EINER FRAGE ENTSTANDEN
+Aartiq begann mit einem Schüler, einem Schulcomputer (Intel i5 mit 8 GB RAM) und einer Frage. Manche Fragen verändern, wie Computer sich verhalten sollten.
 
+Erstellt von Latestinssan (Preet Patel) · Verfügbar für Windows, macOS, Linux und Android.
 Datenschutzerklärung: https://aartiq.ponsrischool.in/privacy
+
+Aartiq™ — Für die Fragen, die zählen.

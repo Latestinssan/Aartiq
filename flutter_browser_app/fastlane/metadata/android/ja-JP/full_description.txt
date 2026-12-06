@@ -5,6 +5,9 @@ AIは答えることができます。しかし「答えること」と「実行
 
 Aartiq™は「Plan → Explain → Ask → Execute」を原則とするオープンソースのモバイルブラウザ＆AIコンパニオンです。あなたのファイルも端末も情報も、すべてあなたのものです。
 
+1 CM — 能力と権限のあいだにある境界
+システムが境界を越えられるときでも、Aartiqは越えないことを選びます。
+
 主な特徴
 • 許可ファースト＆フェイルクローズ：重要な操作はリスク分類（CRITICAL / HIGH / MEDIUM / LOW）され、あなたの承認なしに実行されません。
 • 高速・広告なしブラウザ：広告ブロック、URL予測、マルチタブ管理、ブックマーク、PDFビューア、ダークテーマ搭載。
@@ -12,6 +15,10 @@ Aartiq™は「Plan → Explain → Ask → Execute」を原則とするオー�
 • リアルタイム同期＆QR接続：ローカルWi-FiでのQRペアリング、またはGoogleアカウントでのE2EEクラウド同期に対応。
 • AIチャット＆ホームウィジェット：他アプリからの共有や、ホーム画面からの検索・音声入力・AI起動に対応。
 
-Aartiq™ — 大切な問いのために。
+一つの問いから始まった開発
+一人の学生、公立学校のPC（Intel i5・8GBメモリ）、そして一つの問いからAartiqは生まれました。
 
+開発: Latestinssan (Preet Patel) · Windows / macOS / Linux / Android 対応
 プライバシーポリシー：https://aartiq.ponsrischool.in/privacy
+
+Aartiq™ — 大切な問いのために。

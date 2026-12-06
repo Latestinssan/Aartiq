@@ -3,24 +3,30 @@
 AI can answer. But answering isn't the same as doing.
 The future isn't AI that acts without you. It's AI that knows when to act — and when to ask.
 
-Aartiq™ is an open-source, permission-first mobile browser and AI companion built on one clear principle: Plan → Explain → Ask → Execute. Your files, your device, and your information belong to you.
+Giving AI more capability creates a bigger responsibility. An AI system should never silently change your world. Your files, your device, and your information belong to you.
 
-WHY AARTIQ?
-• Permission-First: AI never gets silent access to your system. Non-trivial actions are risk-classified (CRITICAL, HIGH, MEDIUM, LOW) and require your explicit authorisation.
-• Fail-Closed by Design: If a security control cannot be verified, the action does not run.
-• Local-First & Private: Your browsing history, bookmarks, Master PIN, and pairing keys stay on your device. Zero ads, zero third-party trackers.
+Aartiq™ is an open-source, permission-first mobile browser and AI companion built on one clear rule: Plan → Explain → Ask → Execute.
+
+1 CM — THE SPACE BETWEEN CAPABILITY AND AUTHORITY
+Sometimes a system can cross a boundary. Aartiq chooses not to — turning human boundaries into a rule for machines.
 
 KEY FEATURES ON ANDROID
 • Fast, Clean Mobile Browser: Built-in ad blocking, smart URL prediction, multi-tab switcher, bookmarks, PDF viewer, and Dark/Vibrant themes.
 • Dual-Gate Security Approval: Authorise sensitive desktop AI and shell actions from your phone using a 6-digit Master PIN (PBKDF2-SHA256 in Android Keystore) plus native Android Biometric or Screen Lock verification.
-• Unified Session Sync: Stream active Aartiq Desktop tabs, running automation tasks, browsing history, and risk-classified permission audits in real time.
+• Risk-Classified Permissions: Every action is evaluated (CRITICAL, HIGH, MEDIUM, LOW) and fails closed if any security control cannot be verified.
+• Unified Session Sync: Stream active Aartiq Desktop tabs, running automation tasks, browsing history, and permission audits in real time.
 • Local Wi-Fi & Cloud Sync: Pair via QR code over local LAN or sync end-to-end encrypted across devices signed into the same Google Account.
 • Permanent Encrypted Pairing: Trusted devices establish a 256-bit token in Android Keystore for automatic reconnection.
 • AI Chat & Agent Companion: Send prompts, share text or images straight to Aartiq AI, and manage desktop workflows remotely.
 • Home Screen Search Widget: Launch web search, voice input, or AI chat straight from your home screen.
 
-Aartiq™ — For the questions that matter.
-The space between capability and authority.
+BUILT WITH A QUESTION
+Aartiq started with one student, one government-school computer, an Intel i5 with 8 GB memory, and one question. Not every idea begins with powerful hardware — sometimes, it begins with a reason to build.
 
-Open source (Apache-2.0) · https://github.com/Latestinssan/Aartiq
+Some questions change a life. Some questions change how computers should behave.
+
+Available across Windows (Microsoft Store), macOS, Linux, and Android.
+Created by Latestinssan (Preet Patel) · Open source (Apache-2.0)
 Privacy Policy: https://aartiq.ponsrischool.in/privacy
+
+Aartiq™ — For the questions that matter.

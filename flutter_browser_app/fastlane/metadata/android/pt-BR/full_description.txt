@@ -3,7 +3,10 @@
 A IA pode responder. Mas responder não é o mesmo que fazer.
 O futuro não é uma IA que age sem você — é uma IA que sabe quando agir e quando perguntar.
 
-Aartiq™ é um navegador móvel de código aberto e companheiro de IA guiado por uma regra simples: Planejar → Explicar → Perguntar → Executar. Seus arquivos, seu dispositivo e suas informações pertencem a você.
+Dar mais capacidade à IA cria uma responsabilidade maior. Seus arquivos, seu dispositivo e suas informações pertencem a você. Aartiq™ segue uma regra simples: Planejar → Explicar → Perguntar → Executar.
+
+1 CM — O ESPAÇO ENTRE CAPACIDADE E AUTORIDADE
+Às vezes um sistema pode cruzar um limite. O Aartiq escolhe não cruzar.
 
 RECURSOS PRINCIPAIS
 • Permissão em Primeiro Lugar: Ações críticas são classificadas por risco (CRITICAL, HIGH, MEDIUM, LOW) e nunca rodam sem sua aprovação.
@@ -12,7 +15,10 @@ RECURSOS PRINCIPAIS
 • Sync em Tempo Real e QR Code: Pareie no Wi-Fi local por QR Code ou sincronize com criptografia de ponta a ponta via Google.
 • Chat IA e Widget na Tela Inicial: Compartilhe textos ou imagens com a IA do Aartiq e pesquise direto da tela inicial.
 
-Aartiq™ — Para as questões que importam.
-O espaço entre capacidade e autoridade.
+CONSTRUÍDO COM UMA PERGUNTA
+O Aartiq começou com um estudante, um computador de escola pública (Intel i5 com 8 GB de memória) e uma pergunta. Algumas perguntas mudam como os computadores devem se comportar.
 
+Criado por Latestinssan (Preet Patel) · Disponível no Windows, macOS, Linux e Android.
 Política de Privacidade: https://aartiq.ponsrischool.in/privacy
+
+Aartiq™ — Para as questões que importam.
