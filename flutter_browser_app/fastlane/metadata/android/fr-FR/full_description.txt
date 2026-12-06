@@ -1,14 +1,18 @@
-Aartiq est un navigateur mobile open source axé sur la confidentialité et un compagnon IA conçu pour une navigation fluide et un contrôle sécurisé de votre ordinateur.
+« La question la plus importante n'est pas ce que vous demandez à l'IA. C'est ce que l'IA vous demande avant d'agir. »
 
-Naviguez sans encombrement grâce au bloqueur de publicités intégré, aux suggestions d'URL, aux onglets multiples, aux favoris et au lecteur PDF — ou associez Aartiq Desktop pour synchroniser vos sessions et approuver les actions sensibles depuis votre mobile.
+L'IA peut répondre. Mais répondre n'est pas agir.
+L'avenir n'est pas une IA qui agit sans vous, mais une IA qui sait quand agir — et quand demander.
+
+Aartiq™ est un navigateur mobile open source et un compagnon IA fondé sur un principe clair : Planifier → Expliquer → Demander → Exécuter. Vos fichiers, votre appareil et vos données vous appartiennent.
 
 FONCTIONNALITÉS CLÉS
-• Navigateur rapide et épuré : Bloqueur de publicités intégré, prédiction d'URL, choix du moteur de recherche (Google, DuckDuckGo, Bing, Yahoo, Ecosia) et thèmes sombres.
-• Double validation sécurisée : Autorisez les actions IA ou système sensibles sur ordinateur via un code PIN maître à 6 chiffres (Android Keystore) et la biométrie Android.
-• Synchronisation de session en direct : Suivez les onglets actifs, les tâches en cours, l'historique et les journaux d'autorisation en temps réel.
-• Synchronisation Wi-Fi locale et Cloud : Appairage instantané par QR code sur réseau local ou synchronisation sécurisée via votre compte Google.
-• Chat IA et contrôle à distance : Partagez du texte ou des images vers Aartiq IA et pilotez vos workflows bureautiques à distance.
-• Widget d'accueil et lecteur PDF : Recherche web, commande vocale et chat IA accessibles dès l'écran d'accueil.
-• Open source et sans publicité : Sous licence Apache 2.0, avec mode Invité et sans traceurs publicitaires.
+• Approbation avant action : Les tâches sensibles sont classées par niveau de risque (CRITICAL, HIGH, MEDIUM, LOW) et bloquées sans votre accord.
+• Navigateur rapide sans publicité : Bloqueur intégré, prédiction d'URL, onglets multiples, favoris, lecteur PDF et thèmes sombres.
+• Double validation sécurisée : Approuvez les actions bureau via un code PIN maître à 6 chiffres (Android Keystore) et la biométrie Android.
+• Synchronisation temps réel & QR : Appairage QR sur Wi-Fi local ou synchronisation chiffrée de bout en bout via votre compte Google.
+• Chat IA & Widget d'accueil : Partagez textes ou images vers Aartiq IA et lancez vos recherches depuis l'écran d'accueil.
+
+Aartiq™ — Pour les questions qui comptent.
+L'espace entre la capacité et l'autorité.
 
 Politique de confidentialité : https://aartiq.ponsrischool.in/privacy

@@ -1,14 +1,25 @@
-Aartiq is an open-source, permission-first mobile browser and AI companion designed for fast browsing, privacy, and secure desktop control.
+“The most important question isn't what you ask AI. It's what AI asks you before it acts.”
 
-Browse cleanly with built-in ad-blocking, smart URL predictions, multi-tab management, bookmarks, and a built-in PDF viewer — or connect with Aartiq Desktop to sync sessions and approve sensitive AI actions right from your Android phone.
+AI can answer. But answering isn't the same as doing.
+The future isn't AI that acts without you. It's AI that knows when to act — and when to ask.
 
-KEY FEATURES
-• Fast, Ad-Free Browsing: Built-in ad-blocker, URL autocomplete, choice of search engines (Google, DuckDuckGo, Bing, Yahoo, Ecosia), and AMOLED-friendly dark themes.
-• Dual-Gate Security Approval: Approve critical desktop AI & shell commands with a 6-digit Master PIN (PBKDF2-SHA256 in Android Keystore) plus Android Fingerprint/Face/Screen Lock.
-• Live Session Sync: View open desktop tabs, active AI tasks, browsing history, and risk-tier permission logs in real time.
-• QR Pairing & Cloud Sync: Pair instantly over local Wi-Fi via QR code or sync securely across devices using your Google Account.
-• AI Chat & Desktop Control: Send AI prompts, share images or text from any app directly to Aartiq AI, and monitor desktop progress anywhere.
-• Android Home Screen Widget: Quick search, voice search, and instant AI chat right from your home screen.
-• Open Source & Zero Ads: Licensed under Apache 2.0 with Guest Mode support and no intrusive ad trackers.
+Aartiq™ is an open-source, permission-first mobile browser and AI companion built around one rule: Plan → Explain → Ask → Execute. Your files, your device, and your data belong to you.
 
+WHY AARTIQ?
+• Permission-First: Non-trivial AI actions are risk-classified (CRITICAL, HIGH, MEDIUM, LOW) and require your approval before running.
+• Fail-Closed Security: If a control cannot be verified, the action never executes.
+• Local-First & Zero Ads: Browsing history, bookmarks, Master PIN, and pairing keys stay on your device with no ad trackers.
+
+KEY FEATURES ON ANDROID
+• Fast Ad-Blocking Browser: Clean browsing with URL autocomplete, multi-tab management, bookmarks, PDF viewer, and custom dark themes.
+• Dual-Gate Security Approval: Approve sensitive desktop AI and shell commands using a 6-digit Master PIN (Android Keystore) plus Fingerprint/Face/Screen Lock.
+• Live Session Sync: View open Aartiq Desktop tabs, active tasks, history, and permission audits in real time.
+• Instant QR & Cloud Sync: Pair over local Wi-Fi via QR code or sync end-to-end encrypted with your Google Account.
+• AI Chat & Desktop Control: Send prompts, share text or images to Aartiq AI, and control desktop tasks remotely.
+• Home Screen Widget: Quick web search, voice search, and AI chat from your home screen.
+
+Aartiq™ — For the questions that matter.
+The space between capability and authority.
+
+Open source (Apache-2.0) · https://github.com/Latestinssan/Aartiq
 Privacy Policy: https://aartiq.ponsrischool.in/privacy

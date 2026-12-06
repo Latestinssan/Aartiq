@@ -1,14 +1,18 @@
-Aartiq ist ein quelloffener, datenschutzfreundlicher Mobilbrowser und KI-Begleiter für schnelles Surfen und sichere Desktop-Steuerung.
+„Die wichtigste Frage ist nicht, was du die KI fragst. Sondern was die KI dich fragt, bevor sie handelt.“
 
-Surfe werbefrei mit integriertem Ad-Blocker, intelligenter URL-Vorhersage, Tab-Verwaltung, Lesezeichen und PDF-Viewer – oder kopple Aartiq Desktop, um Sitzungen zu synchronisieren und sensible KI-Aktionen direkt am Smartphone freizugeben.
+KI kann antworten. Aber antworten ist nicht dasselbe wie handeln.
+Die Zukunft gehört keiner KI, die ohne dich handelt – sondern einer KI, die weiß, wann sie handeln und wann sie fragen muss.
 
-HAUPTFUNKTIONEN
-• Schneller Mobilbrowser: Integrierter Werbeblocker, URL-Vorschläge, frei wählbare Suchmaschinen (Google, DuckDuckGo, Bing, Yahoo, Ecosia) und dunkle Designs.
-• Zweistufige Sicherheitsfreigabe: Bestätige kritische Desktop- und Shell-Aktionen per 6-stelliger Master-PIN (Android Keystore) plus Fingerabdruck oder Bildschirmsperre.
-• Live-Sitzungssynchronisierung: Verfolge aktive Tabs, laufende KI-Aufgaben, Verlauf und Risikoprotokolle in Echtzeit.
-• Lokale WLAN- & Cloud-Synchronisierung: Blitzschnelle QR-Kopplung im lokalen Netzwerk oder sicherer Abgleich über dein Google-Konto.
-• KI-Chat & Fernsteuerung: Teile Texte oder Bilder direkt mit Aartiq KI und steuere Desktop-Abläufe bequem mobil.
-• Startbildschirm-Widget & Entwicklertools: Direkte Web-, Sprach- und KI-Suche sowie PDF-Betrachter und Konsole.
-• Open Source & werbefrei: Apache-2.0-Lizenz, Gastmodus und keinerlei Werbe-Tracker.
+Aartiq™ ist ein quelloffener Mobilbrowser und KI-Begleiter nach einem klaren Prinzip: Planen → Erklären → Fragen → Ausführen. Deine Dateien, dein Gerät und deine Daten gehören dir.
+
+WICHTIGE FUNKTIONEN
+• Permission-First & Fail-Closed: Sensible Aktionen werden nach Risiko eingestuft (CRITICAL, HIGH, MEDIUM, LOW) und laufen niemals ohne deine Freigabe.
+• Schneller Browser ohne Werbung: Integrierter Werbeblocker, URL-Vorschläge, Tab-Verwaltung, Lesezeichen, PDF-Viewer und dunkle Designs.
+• Zweistufige Sicherheitsfreigabe: Bestätige Desktop-Befehle per 6-stelliger Master-PIN (Android Keystore) plus Fingerabdruck oder Gerätesperre.
+• Live-Sitzungssync & QR-Kopplung: Blitzschnell per QR im lokalen WLAN oder Ende-zu-Ende-verschlüsselt über dein Google-Konto.
+• KI-Chat & Startbildschirm-Widget: Texte oder Bilder direkt an Aartiq KI senden und Suche, Sprache oder KI direkt starten.
+
+Aartiq™ — Für die Fragen, die zählen.
+Der Raum zwischen Fähigkeit und Autorität.
 
 Datenschutzerklärung: https://aartiq.ponsrischool.in/privacy

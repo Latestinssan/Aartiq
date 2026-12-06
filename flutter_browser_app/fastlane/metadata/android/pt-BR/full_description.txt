@@ -1,14 +1,18 @@
-Aartiq é um navegador móvel de código aberto focado em privacidade e um assistente de IA criado para navegação rápida e controle seguro do seu computador.
+“A pergunta mais importante não é o que você pergunta à IA. É o que a IA pergunta a você antes de agir.”
 
-Navegue sem interrupções com bloqueio de anúncios integrado, previsão inteligente de URL, gerenciamento de abas, favoritos e leitor de PDF — ou conecte-se ao Aartiq Desktop para sincronizar sessões e aprovar ações críticas pelo celular.
+A IA pode responder. Mas responder não é o mesmo que fazer.
+O futuro não é uma IA que age sem você — é uma IA que sabe quando agir e quando perguntar.
+
+Aartiq™ é um navegador móvel de código aberto e companheiro de IA guiado por uma regra simples: Planejar → Explicar → Perguntar → Executar. Seus arquivos, seu dispositivo e suas informações pertencem a você.
 
 RECURSOS PRINCIPAIS
-• Navegador Rápido e Limpo: Bloqueador de anúncios nativo, sugestões de URL, buscadores personalizáveis (Google, DuckDuckGo, Bing, Yahoo, Ecosia) e temas escuros.
-• Aprovação em Duas Etapas: Autorize ações sensíveis de IA e terminal no desktop usando um PIN mestre de 6 dígitos (Android Keystore) mais biometria do Android.
-• Sincronização de Sessões em Tempo Real: Acompanhe abas abertas, tarefas ativas, histórico e auditorias de permissão em tempo real.
-• Sync via Wi-Fi Local e Nuvem: Pareamento instantâneo por QR Code na rede local ou sincronização segura com sua Conta Google.
-• Chat IA e Controle Remoto: Compartilhe textos ou imagens direto com a IA do Aartiq e execute fluxos no computador remotamente.
-• Widget na Tela Inicial e Leitor PDF: Acesso rápido a buscas, voz e IA, além de ferramentas para desenvolvedores.
-• Código Aberto e Sem Anúncios: Licença Apache 2.0, Modo Convidado e zero rastreadores.
+• Permissão em Primeiro Lugar: Ações críticas são classificadas por risco (CRITICAL, HIGH, MEDIUM, LOW) e nunca rodam sem sua aprovação.
+• Navegador Rápido Sem Anúncios: Bloqueador nativo, previsão de URL, gerenciamento de abas, favoritos, leitor de PDF e temas escuros.
+• Dupla Aprovação Biométrica: Autorize comandos no desktop usando PIN mestre de 6 dígitos (Android Keystore) + biometria do Android.
+• Sync em Tempo Real e QR Code: Pareie no Wi-Fi local por QR Code ou sincronize com criptografia de ponta a ponta via Google.
+• Chat IA e Widget na Tela Inicial: Compartilhe textos ou imagens com a IA do Aartiq e pesquise direto da tela inicial.
+
+Aartiq™ — Para as questões que importam.
+O espaço entre capacidade e autoridade.
 
 Política de Privacidade: https://aartiq.ponsrischool.in/privacy
