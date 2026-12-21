@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="250" height="74" viewBox="0 0 250 74" role="img" aria-label="Get it for Android">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0b1020"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#0a0f19"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="248" height="72" rx="14" fill="url(#g)" stroke="#2a3447" stroke-width="1.5"/>
-  <rect x="16" y="18" width="38" height="38" rx="10" fill="#3DDC84" fill-opacity="0.14" stroke="#3DDC84" stroke-opacity="0.35"/>
-  <text x="35" y="43" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif" font-size="20">🤖</text>
-  <text x="66" y="30" font-family="Inter,Arial,Helvetica,sans-serif" font-size="10" fill="#9aa7bd" letter-spacing="1.2">GET IT FOR</text>
-  <text x="66" y="52" font-family="Inter,Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#f3f7ff">Android</text>
+  <rect x="1" y="1" width="248" height="72" rx="14" fill="url(#bg)" stroke="#2a3447" stroke-width="1.5"/>
+  <rect x="1" y="1" width="248" height="72" rx="14" fill="none" stroke="#3DDC84" stroke-opacity="0.18" stroke-width="1.5"/>
+  <g transform="translate(20,19)" fill="#3DDC84">
+    <path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.86 3.22A9.2 9.2 0 0012 8.2a9.2 9.2 0 00-4.92.94L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A7.72 7.72 0 003.5 15.5v.75c0 .41.34.75.75.75h15.5c.41 0 .75-.34.75-.75v-.75a7.72 7.72 0 00-2.9-6.02zM8.5 13.25a.75.75 0 110-1.5.75.75 0 010 1.5zm7 0a.75.75 0 110-1.5.75.75 0 010 1.5z" transform="scale(1.5)"/>
+  </g>
+  <text x="66" y="30" font-family="Inter,Segoe UI,Arial,Helvetica,sans-serif" font-size="10" fill="#9aa7bd" letter-spacing="1.4">GET IT FOR</text>
+  <text x="66" y="52" font-family="Inter,Segoe UI,Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#f3f7ff">Android</text>
 </svg>

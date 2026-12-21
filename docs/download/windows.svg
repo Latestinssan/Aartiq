@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="250" height="74" viewBox="0 0 250 74" role="img" aria-label="Download for Windows">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0b1020"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#0a0f19"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="248" height="72" rx="14" fill="url(#g)" stroke="#2a3447" stroke-width="1.5"/>
-  <rect x="16" y="18" width="38" height="38" rx="10" fill="#60A5FA" fill-opacity="0.14" stroke="#60A5FA" stroke-opacity="0.35"/>
-  <text x="35" y="43" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif" font-size="20">🪟</text>
-  <text x="66" y="30" font-family="Inter,Arial,Helvetica,sans-serif" font-size="10" fill="#9aa7bd" letter-spacing="1.2">DOWNLOAD FOR</text>
-  <text x="66" y="52" font-family="Inter,Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#f3f7ff">Windows</text>
+  <rect x="1" y="1" width="248" height="72" rx="14" fill="url(#bg)" stroke="#2a3447" stroke-width="1.5"/>
+  <rect x="1" y="1" width="248" height="72" rx="14" fill="none" stroke="#60A5FA" stroke-opacity="0.18" stroke-width="1.5"/>
+  <g transform="translate(20,19)" fill="#60A5FA">
+    <path d="M3 5.5l7.5-1.02v7.26H3V5.5zm8.5-1.16L21 3v8.74h-9.5V4.34zM3 12.76h7.5v7.26L3 18.99v-6.23zm8.5 0H21V21l-9.5-1.34v-6.9z" transform="scale(1.5)"/>
+  </g>
+  <text x="66" y="30" font-family="Inter,Segoe UI,Arial,Helvetica,sans-serif" font-size="10" fill="#9aa7bd" letter-spacing="1.4">DOWNLOAD FOR</text>
+  <text x="66" y="52" font-family="Inter,Segoe UI,Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#f3f7ff">Windows</text>
 </svg>

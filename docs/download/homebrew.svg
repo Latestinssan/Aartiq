@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="250" height="74" viewBox="0 0 250 74" role="img" aria-label="Install with Homebrew">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0b1020"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#0a0f19"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="248" height="72" rx="14" fill="url(#g)" stroke="#2a3447" stroke-width="1.5"/>
-  <rect x="16" y="18" width="38" height="38" rx="10" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-opacity="0.35"/>
-  <text x="35" y="43" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif" font-size="20">🍺</text>
-  <text x="66" y="30" font-family="Inter,Arial,Helvetica,sans-serif" font-size="10" fill="#9aa7bd" letter-spacing="1.2">INSTALL WITH</text>
-  <text x="66" y="52" font-family="Inter,Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#f3f7ff">Homebrew</text>
+  <rect x="1" y="1" width="248" height="72" rx="14" fill="url(#bg)" stroke="#2a3447" stroke-width="1.5"/>
+  <rect x="1" y="1" width="248" height="72" rx="14" fill="none" stroke="#FBBF24" stroke-opacity="0.18" stroke-width="1.5"/>
+  <g transform="translate(20,19)" fill="#FBBF24">
+    <path d="M7 6h7v2h1.5A2.5 2.5 0 0118 10.5v1A2.5 2.5 0 0115.5 14H14v4a2 2 0 01-2 2H9a2 2 0 01-2-2V6zm7 4v2h1.5a.5.5 0 00.5-.5v-1a.5.5 0 00-.5-.5H14zM9 3h1.5v2H9V3zm3 0h1.5v2H12V3z" transform="scale(1.5) translate(1,0)"/>
+  </g>
+  <text x="66" y="30" font-family="Inter,Segoe UI,Arial,Helvetica,sans-serif" font-size="10" fill="#9aa7bd" letter-spacing="1.4">INSTALL WITH</text>
+  <text x="66" y="52" font-family="Inter,Segoe UI,Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#f3f7ff">Homebrew</text>
 </svg>
