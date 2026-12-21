@@ -32,9 +32,7 @@ Latest release: [v0.3.8](https://github.com/Latestinssan/Aartiq/releases/tag/v0.
   <br>
   <a href="https://aartiq.ponsrischool.in/download/linux"><img src="docs/download/linux.svg" width="250" alt="Download for Linux"></a>
   <a href="https://aartiq.ponsrischool.in/altstore"><img src="docs/download/altstore.svg" width="250" alt="Add to AltStore"></a>
-  <a href="https://apps.microsoft.com/detail/9nd6wg2rp7cm?hl=en-GB&gl=IN">
-    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download from Microsoft Store" />
-  </a>
+  <a href="https://apps.microsoft.com/detail/9nd6wg2rp7cm?hl=en-GB&gl=IN"><img src="docs/download/microsoft-store.svg" width="250" alt="Get it from Microsoft Store"></a>
   <br>
   <a href="https://github.com/Latestinssan/homebrew-aartiq"><img src="docs/download/homebrew.svg" width="250" alt="Install with Homebrew"></a>
 </p>
