@@ -31,7 +31,9 @@ Latest release: [v0.3.8](https://github.com/Latestinssan/Aartiq/releases/tag/v0.
   <a href="https://aartiq.ponsrischool.in/download/macos"><img src="docs/download/macos.svg" width="250" alt="Download for macOS"></a>
   <br>
   <a href="https://aartiq.ponsrischool.in/download/linux"><img src="docs/download/linux.svg" width="250" alt="Download for Linux"></a>
-  <a href="https://aartiq.ponsrischool.in/altstore"><img src="docs/download/altstore.svg" width="250" alt="Add to AltStore"></a>
+  <a href="https://aartiq.ponsrischool.in/altstore" style="display: inline-block;">
+    <img src="docs/download/altstore.svg" alt="Download on AltStore" style="width: 245px; height: 82px; vertical-align: middle; object-fit: contain;" />
+  </a>
   <a href="https://apps.microsoft.com/detail/9nd6wg2rp7cm?hl=en-GB&gl=IN"><img src="docs/download/microsoft-store.svg" width="250" alt="Get it from Microsoft Store"></a>
   <br>
   <a href="https://github.com/Latestinssan/homebrew-aartiq"><img src="docs/download/homebrew.svg" width="250" alt="Install with Homebrew"></a>
