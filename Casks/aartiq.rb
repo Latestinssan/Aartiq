@@ -33,4 +33,9 @@ cask "aartiq" do
     "~/Library/Preferences/com.latestinssan.aartiqbrowser.plist",
     "~/Library/Saved Application State/com.latestinssan.aartiqbrowser.savedState",
   ]
+
+  caveats <<~EOS
+    If macOS reports "Aartiq is damaged and can't be opened", remove the quarantine attribute:
+      xattr -dr com.apple.quarantine "/Applications/Aartiq.app"
+  EOS
 end

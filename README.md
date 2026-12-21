@@ -259,6 +259,12 @@ brew tap Latestinssan/aartiq https://github.com/Latestinssan/homebrew-aartiq
 brew install --cask aartiq
 ```
 
+If macOS says **"Aartiq is damaged and can't be opened"**, remove the quarantine attribute:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Aartiq.app"
+```
+
 **Linux**
 
 ```bash
