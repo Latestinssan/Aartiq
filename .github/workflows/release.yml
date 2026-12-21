@@ -441,6 +441,14 @@ jobs:
       - name: List Artifacts
         run: ls -la release-artifacts/
 
+      - name: Generate SHA-256 Sidecars
+        run: |
+          cd release-artifacts
+          for file in *.dmg *.AppImage *.exe *.msix; do
+            [ -f "$file" ] || continue
+            sha256sum "$file" > "$file.sha256"
+          done
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -451,16 +459,40 @@ jobs:
             
             ## 📥 Download Installers
             
-            Download the latest release for your platform below!
+            Download the latest release for your platform below, or use a one-line installer:
+
+            **macOS**
+            ```bash
+            curl -fsSL https://aartiq.ponsrischool.in/install.sh | sh
+            ```
+            
+            **Linux**
+            ```bash
+            curl -fsSL https://aartiq.ponsrischool.in/install-linux.sh | bash
+            ```
+            
+            **Windows** (PowerShell)
+            ```powershell
+            Invoke-RestMethod "https://aartiq.ponsrischool.in/install.ps1" | Invoke-Expression
+            ```
+
+            Set `AARTIQ_INSTALL_DIR` to choose the destination. SHA-256 sidecars (`.sha256`) are published beside each binary.
             
             ### Desktop
             | Platform | File |
             |----------|------|
-            | 🪟 Windows | `Aartiq.Browser.Setup.*.exe` or `.msix` |
+            | 🪟 Windows | `Aartiq.Setup.*.exe` or `.msix` |
             | 🪟 Windows | [Microsoft Store](https://apps.microsoft.com/detail/9nd6wg2rp7cm?hl=en-GB&gl=IN) |
             | 🍎 macOS Apple Silicon | `*-arm64.dmg` |
-            | 🍎 macOS Intel | `*-x64.dmg` |
-            | 🐧 Linux | `Aartiq.Browser-*.AppImage` |
+            | 🍎 macOS Intel | `Aartiq-*.dmg` (untagged build) |
+            | 🐧 Linux | `Aartiq-*.AppImage` |
+
+            ### One-line installer scripts
+            | File | Platform |
+            |----------|------|
+            | `install.sh` | macOS |
+            | `install-linux.sh` | Linux |
+            | `install.ps1` | Windows |
             
             ### Claude Desktop
             | Platform | File |
@@ -486,6 +518,12 @@ jobs:
             if [ -f "$file" ]; then
               echo "📤 Uploading: $file"
               gh release upload "${{ needs.get-version.outputs.tag }}" "$file" --clobber
+            fi
+          done
+          for script in install.sh install-linux.sh install.ps1; do
+            if [ -f "$script" ]; then
+              echo "📤 Uploading: $script"
+              gh release upload "${{ needs.get-version.outputs.tag }}" "$script" --clobber
             fi
           done
         env:

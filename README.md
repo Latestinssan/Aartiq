@@ -25,6 +25,20 @@ Latest release: [v0.3.8](https://github.com/Latestinssan/Aartiq/releases/tag/v0.
   <img width="1912" height="1168" alt="Aartiq Browser" src="https://github.com/user-attachments/assets/fe9131d4-cfcf-4d3b-aea5-9cc451b4fbd1" />
 </p>
 
+<p align="center">
+  <a href="https://aartiq.ponsrischool.in/download/android"><img src="docs/download/android.svg" width="250" alt="Get it for Android"></a>
+  <a href="https://aartiq.ponsrischool.in/download/windows"><img src="docs/download/windows.svg" width="250" alt="Download for Windows"></a>
+  <a href="https://aartiq.ponsrischool.in/download/macos"><img src="docs/download/macos.svg" width="250" alt="Download for macOS"></a>
+  <br>
+  <a href="https://aartiq.ponsrischool.in/download/linux"><img src="docs/download/linux.svg" width="250" alt="Download for Linux"></a>
+  <a href="https://aartiq.ponsrischool.in/altstore"><img src="docs/download/altstore.svg" width="250" alt="Add to AltStore"></a>
+  <a href="https://apps.microsoft.com/detail/9nd6wg2rp7cm?hl=en-GB&gl=IN">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download from Microsoft Store" />
+  </a>
+  <br>
+  <a href="https://github.com/Latestinssan/homebrew-aartiq"><img src="docs/download/homebrew.svg" width="250" alt="Install with Homebrew"></a>
+</p>
+
 ---
 
 ## Why Aartiq?
@@ -227,6 +241,39 @@ Detailed measurements and methodology:
 ---
 
 ## Installation
+
+### One-line Installers
+
+The installers fetch the latest release for your architecture, verify the SHA-256 against the published `.sha256` sidecar when one exists, and keep the previous install as a backup until the new one is in place.
+
+**macOS**
+
+```bash
+curl -fsSL https://aartiq.ponsrischool.in/install.sh | sh
+```
+
+**macOS (Homebrew)**
+
+```bash
+brew tap Latestinssan/aartiq https://github.com/Latestinssan/homebrew-aartiq
+brew install --cask aartiq
+```
+
+**Linux**
+
+```bash
+curl -fsSL https://aartiq.ponsrischool.in/install-linux.sh | bash
+```
+
+**Windows** — run in PowerShell:
+
+```powershell
+Invoke-RestMethod "https://aartiq.ponsrischool.in/install.ps1" | Invoke-Expression
+```
+
+Set `AARTIQ_INSTALL_DIR` to change the destination. On macOS and Linux this is the folder the app is copied to; on Windows it is passed to NSIS as `/D=`.
+
+The source scripts live at the repository root: [`install.sh`](install.sh), [`install-linux.sh`](install-linux.sh), and [`install.ps1`](install.ps1). The release workflow also attaches them to each GitHub release, with stable `releases/latest/download/…` URLs.
 
 ### Pre-built Binaries
 

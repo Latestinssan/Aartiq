@@ -73,6 +73,7 @@ When contributing, prefer designs that preserve local-first execution, minimize 
 | `Landing_Page/` | Residual copy of two docs carried over from before the site moved out (`AI-GUIDE.md`, `src/lib/release-notes.ts`). The live site is the separate `Aartiq-Landing-Page` repository |
 | `aartiq-browser/docs-audit/` | Phase-0 consistency audit: verified fact table, evidence log |
 | `scripts/` | `gen-test-facts.ts`, `gen-repo-facts.ts`, `sync-docs.ts`, `check-docs.ts` (`npm run docs:check`) |
+| `install.sh`, `install-linux.sh`, `install.ps1` | One-line installers for macOS, Linux and Windows: fetch the latest release, verify SHA-256 when published, and install with rollback on failure |
 
 ## Key Services (src/lib/)
 
