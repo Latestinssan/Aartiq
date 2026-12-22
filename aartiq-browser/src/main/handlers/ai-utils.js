@@ -90,7 +90,7 @@ async function testGeminiApi(apiKey) {
     const google = createGoogleGenerativeAI({ apiKey });
 
     const result = await generateText({
-      model: google('gemini-1.5-flash'),
+      model: google('gemini-3.8-flash'),
       prompt: 'Identity check. Respond with "passed".',
     });
 

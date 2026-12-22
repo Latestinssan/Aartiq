@@ -1,5 +1,22 @@
 # Aartiq Browser - Recent Changes
 
+## Version 0.3.10 — Latest model catalog, OpenRouter / DeepSeek / Mistral / Vercel AI Gateway / LM Studio
+
+### New providers
+- **OpenRouter** (one key for hundreds of models), **DeepSeek**, **Mistral AI**, **Vercel AI Gateway** and **LM Studio** (local OpenAI-compatible server, no key) across the main process, streaming engine, model discovery, app store and settings UI.
+- Live model discovery for each new provider, with OpenRouter's public catalog working even before a key is added.
+- Per-provider API keys are stored in the OS keychain like the existing providers; LM Studio needs only its base URL (default `http://127.0.0.1:1234/v1`).
+
+### Latest models
+- Model registry refreshed against the live OpenRouter catalog and provider docs (December 2026): Gemini 4 Carbon / Neon / Helium, GPT-6.x family, Claude 5.6 family, Grok 4.7, DeepSeek V4 / V4.1, Mistral 5 and more.
+- Deprecated defaults (GPT-4o, Claude 3.x, Gemini 1.5/2.0) replaced across the AI engine, model selector, automation settings and setup guides.
+
+### Intelligence settings
+- The **AI Provider** section now shows a real provider picker wired to the active provider instead of static Apple Intelligence text.
+- Added configuration panels for OpenRouter, DeepSeek, Mistral, Vercel AI Gateway and LM Studio with live catalog refresh and manual override.
+- Setup guide and welcome screen now list the new providers and current Gemini models, including an LM Studio quick-start.
+
+
 ## Version 0.3.8 — Local listener authentication and shell approval defaults
 
 ### New features after the beta

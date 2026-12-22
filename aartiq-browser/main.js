@@ -1714,7 +1714,7 @@ const startNativeMacUiBridge = () => {
       try {
         const allSettings = store.store;
         const safeSettings = {};
-        const sensitiveKeys = ['openai_api_key', 'gemini_api_key', 'anthropic_api_key', 'groq_api_key', 'xai_api_key', 'azure_openai_api_key', 'secure_auth_session_v1'];
+        const sensitiveKeys = ['openai_api_key', 'gemini_api_key', 'anthropic_api_key', 'groq_api_key', 'xai_api_key', 'azure_openai_api_key', 'openrouter_api_key', 'deepseek_api_key', 'mistral_api_key', 'vercel_gateway_api_key', 'secure_auth_session_v1'];
         for (const [key, value] of Object.entries(allSettings)) {
           if (sensitiveKeys.some(sk => key.includes(sk))) {
             safeSettings[key] = value ? '***SET***' : null;
@@ -3170,6 +3170,51 @@ const prepareLLM = async (messages, options = {}) => {
     const groq = createGroq({ apiKey });
     modelInstance = groq(options.model || config.model || store.get('groq_model') || getConfiguredProviderModel('groq'));
   }
+  else if (providerId === 'openrouter') {
+    const { createOpenAI } = await import('@ai-sdk/openai');
+    const apiKey = config.apiKey || store.get('openrouter_api_key');
+    if (!apiKey) throw new Error('OpenRouter API Key is missing.');
+    const openrouter = createOpenAI({
+      apiKey,
+      baseURL: options.baseUrl || config.baseUrl || store.get('openrouter_base_url') || 'https://openrouter.ai/api/v1',
+      headers: {
+        'HTTP-Referer': 'https://aartiq.ponsrischool.in',
+        'X-Title': 'Aartiq',
+      },
+    });
+    modelInstance = openrouter(options.model || config.model || store.get('openrouter_model') || getConfiguredProviderModel('openrouter'));
+  }
+  else if (providerId === 'deepseek') {
+    const { createOpenAI } = await import('@ai-sdk/openai');
+    const apiKey = config.apiKey || store.get('deepseek_api_key');
+    if (!apiKey) throw new Error('DeepSeek API Key is missing.');
+    const deepseek = createOpenAI({ apiKey, baseURL: options.baseUrl || config.baseUrl || 'https://api.deepseek.com/v1' });
+    modelInstance = deepseek(options.model || config.model || store.get('deepseek_model') || getConfiguredProviderModel('deepseek'));
+  }
+  else if (providerId === 'mistral') {
+    const { createOpenAI } = await import('@ai-sdk/openai');
+    const apiKey = config.apiKey || store.get('mistral_api_key');
+    if (!apiKey) throw new Error('Mistral API Key is missing.');
+    const mistral = createOpenAI({ apiKey, baseURL: options.baseUrl || config.baseUrl || 'https://api.mistral.ai/v1' });
+    modelInstance = mistral(options.model || config.model || store.get('mistral_model') || getConfiguredProviderModel('mistral'));
+  }
+  else if (providerId === 'vercel') {
+    const { createOpenAI } = await import('@ai-sdk/openai');
+    const apiKey = config.apiKey || store.get('vercel_gateway_api_key') || process.env.AI_GATEWAY_API_KEY;
+    if (!apiKey) throw new Error('Vercel AI Gateway API Key is missing.');
+    const gateway = createOpenAI({
+      apiKey,
+      baseURL: options.baseUrl || config.baseUrl || store.get('vercel_gateway_base_url') || 'https://ai-gateway.vercel.sh/v1',
+    });
+    modelInstance = gateway(options.model || config.model || store.get('vercel_gateway_model') || getConfiguredProviderModel('vercel'));
+  }
+  else if (providerId === 'lmstudio') {
+    const { createOpenAI } = await import('@ai-sdk/openai');
+    const baseURL = options.baseUrl || config.baseUrl || store.get('lmstudio_base_url') || 'http://127.0.0.1:1234/v1';
+    // LM Studio's local server ignores the key but the OpenAI client requires one.
+    const lmstudio = createOpenAI({ apiKey: 'lm-studio', baseURL });
+    modelInstance = lmstudio(options.model || config.model || store.get('lmstudio_model') || getConfiguredProviderModel('lmstudio'));
+  }
   else {
     throw new Error(`Unsupported provider: ${providerId}`);
   }
@@ -3330,6 +3375,11 @@ const llmStreamHandler = async (event, messages, options = {}) => {
           case 'anthropic': model = getConfiguredProviderModel('anthropic'); break;
           case 'groq': model = getConfiguredProviderModel('groq'); break;
           case 'xai': model = getConfiguredProviderModel('xai'); break;
+          case 'openrouter': model = getConfiguredProviderModel('openrouter'); break;
+          case 'deepseek': model = getConfiguredProviderModel('deepseek'); break;
+          case 'mistral': model = getConfiguredProviderModel('mistral'); break;
+          case 'vercel': model = getConfiguredProviderModel('vercel'); break;
+          case 'lmstudio': model = getConfiguredProviderModel('lmstudio'); break;
           default: model = getConfiguredProviderModel('google'); // safe default
         }
       }
@@ -3363,6 +3413,11 @@ const llmStreamHandler = async (event, messages, options = {}) => {
       if (providerId === 'anthropic') engineKeys.ANTHROPIC_API_KEY = store.get('anthropic_api_key') || '';
       if (providerId === 'groq') engineKeys.GROQ_API_KEY = store.get('groq_api_key') || '';
       if (providerId === 'xai') engineKeys.XAI_API_KEY = store.get('xai_api_key') || '';
+      if (providerId === 'openrouter') engineKeys.OPENROUTER_API_KEY = store.get('openrouter_api_key') || '';
+      if (providerId === 'deepseek') engineKeys.DEEPSEEK_API_KEY = store.get('deepseek_api_key') || '';
+      if (providerId === 'mistral') engineKeys.MISTRAL_API_KEY = store.get('mistral_api_key') || '';
+      if (providerId === 'vercel') engineKeys.VERCEL_GATEWAY_API_KEY = store.get('vercel_gateway_api_key') || '';
+      if (providerId === 'lmstudio') engineKeys.LMSTUDIO_BASE_URL = options.baseUrl || store.get('lmstudio_base_url') || 'http://127.0.0.1:1234/v1';
       if (providerId === 'ollama') engineKeys.OLLAMA_BASE_URL = options.baseUrl || store.get('ollama_base_url') || 'http://127.0.0.1:11434';
       if (Object.keys(engineKeys).length > 0) cometAiEngine.configure(engineKeys);
 
@@ -5183,6 +5238,11 @@ const llmProviders = [
   { id: 'anthropic', name: 'Anthropic Claude (Auto Latest)' },
   { id: 'xai', name: 'xAI Grok (Auto Latest)' },
   { id: 'groq', name: 'Groq (Auto Latest)' },
+  { id: 'openrouter', name: 'OpenRouter (Multi-provider)' },
+  { id: 'deepseek', name: 'DeepSeek' },
+  { id: 'mistral', name: 'Mistral AI' },
+  { id: 'vercel', name: 'Vercel AI Gateway' },
+  { id: 'lmstudio', name: 'LM Studio (Local)' },
   { id: 'ollama', name: 'Ollama (Local AI)' }
 ];
 let activeLlmProvider = store.get('active_llm_provider') || 'ollama';
@@ -5220,6 +5280,28 @@ const llmConfigs = {
   groq: {
     apiKey: store.get('groq_api_key') || '',
     model: store.get('groq_model') || getProviderFallbackModel('groq')
+  },
+  openrouter: {
+    apiKey: store.get('openrouter_api_key') || '',
+    baseUrl: store.get('openrouter_base_url') || 'https://openrouter.ai/api/v1',
+    model: store.get('openrouter_model') || getProviderFallbackModel('openrouter')
+  },
+  deepseek: {
+    apiKey: store.get('deepseek_api_key') || '',
+    model: store.get('deepseek_model') || getProviderFallbackModel('deepseek')
+  },
+  mistral: {
+    apiKey: store.get('mistral_api_key') || '',
+    model: store.get('mistral_model') || getProviderFallbackModel('mistral')
+  },
+  vercel: {
+    apiKey: store.get('vercel_gateway_api_key') || '',
+    baseUrl: store.get('vercel_gateway_base_url') || 'https://ai-gateway.vercel.sh/v1',
+    model: store.get('vercel_gateway_model') || getProviderFallbackModel('vercel')
+  },
+  lmstudio: {
+    baseUrl: store.get('lmstudio_base_url') || 'http://127.0.0.1:1234/v1',
+    model: store.get('lmstudio_model') || getProviderFallbackModel('lmstudio')
   }
 };
 
@@ -5361,6 +5443,28 @@ ipcMain.handle('llm-configure-provider', (event, providerId, options) => {
     if (options.apiKey) store.set('groq_api_key', options.apiKey);
     if (options.model) store.set('groq_model', options.model);
   }
+  if (providerId === 'openrouter') {
+    if (options.apiKey) store.set('openrouter_api_key', options.apiKey);
+    if (options.model) store.set('openrouter_model', options.model);
+    if (options.baseUrl) store.set('openrouter_base_url', options.baseUrl);
+  }
+  if (providerId === 'deepseek') {
+    if (options.apiKey) store.set('deepseek_api_key', options.apiKey);
+    if (options.model) store.set('deepseek_model', options.model);
+  }
+  if (providerId === 'mistral') {
+    if (options.apiKey) store.set('mistral_api_key', options.apiKey);
+    if (options.model) store.set('mistral_model', options.model);
+  }
+  if (providerId === 'vercel') {
+    if (options.apiKey) store.set('vercel_gateway_api_key', options.apiKey);
+    if (options.model) store.set('vercel_gateway_model', options.model);
+    if (options.baseUrl) store.set('vercel_gateway_base_url', options.baseUrl);
+  }
+  if (providerId === 'lmstudio') {
+    if (options.baseUrl) store.set('lmstudio_base_url', options.baseUrl);
+    if (options.model) store.set('lmstudio_model', options.model);
+  }
   if (providerId === 'ollama') {
     if (options.baseUrl) store.set('ollama_base_url', options.baseUrl);
     if (options.model) store.set('ollama_model', options.model);
@@ -5387,6 +5491,16 @@ ipcMain.handle('get-stored-api-keys', () => {
     groq_model: getConfiguredProviderModel('groq'),
     xai_api_key: store.get('xai_api_key') || '',
     xai_model: getConfiguredProviderModel('xai'),
+    openrouter_api_key: store.get('openrouter_api_key') || '',
+    openrouter_model: getConfiguredProviderModel('openrouter'),
+    deepseek_api_key: store.get('deepseek_api_key') || '',
+    deepseek_model: getConfiguredProviderModel('deepseek'),
+    mistral_api_key: store.get('mistral_api_key') || '',
+    mistral_model: getConfiguredProviderModel('mistral'),
+    vercel_gateway_api_key: store.get('vercel_gateway_api_key') || '',
+    vercel_gateway_model: getConfiguredProviderModel('vercel'),
+    lmstudio_base_url: store.get('lmstudio_base_url') || 'http://127.0.0.1:1234/v1',
+    lmstudio_model: getConfiguredProviderModel('lmstudio'),
     ollama_base_url: store.get('ollama_base_url') || 'http://127.0.0.1:11434',
     ollama_model: store.get('ollama_model') || 'deepseek-r1:1.5b',
     ollama_enabled: store.get('ollama_enabled') !== false,

@@ -208,6 +208,10 @@ const LLMProviderSettings: React.FC<LLMProviderSettingsProps> = (props: LLMProvi
     if (activeProviderId === 'anthropic' && !store.anthropicApiKey) return;
     if (activeProviderId === 'groq' && !store.groqApiKey) return;
     if (activeProviderId === 'xai' && !store.xaiApiKey) return;
+    if (activeProviderId === 'openrouter' && !store.openrouterApiKey) return;
+    if (activeProviderId === 'deepseek' && !store.deepseekApiKey) return;
+    if (activeProviderId === 'mistral' && !store.mistralApiKey) return;
+    if (activeProviderId === 'vercel' && !store.vercelGatewayApiKey) return;
 
     void loadProviderCatalog(activeProviderId);
   }, [
@@ -218,6 +222,10 @@ const LLMProviderSettings: React.FC<LLMProviderSettingsProps> = (props: LLMProvi
     store.groqApiKey,
     store.openaiApiKey,
     store.xaiApiKey,
+    store.openrouterApiKey,
+    store.deepseekApiKey,
+    store.mistralApiKey,
+    store.vercelGatewayApiKey,
   ]);
 
   useEffect(() => {
@@ -233,15 +241,6 @@ const LLMProviderSettings: React.FC<LLMProviderSettingsProps> = (props: LLMProvi
 
     void loadAppleStatus();
   }, [refreshAppleStatus]);
-
-  const handleProviderChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newProviderId = e.target.value;
-    setActiveProviderId(newProviderId);
-    store.setAIProvider(newProviderId);
-    if (window.electronAPI) {
-      await window.electronAPI.setActiveLLMProvider(newProviderId);
-    }
-  };
 
   const renderCatalogControls = (
     providerId: string,
@@ -453,7 +452,7 @@ const LLMProviderSettings: React.FC<LLMProviderSettingsProps> = (props: LLMProvi
           : (store.geminiModel || recommendedModel)
       };
     } else if (activeProviderId === 'openai') {
-      config = { apiKey: store.openaiApiKey, model: store.openaiModel || providerCatalogs.openai?.recommendedModel || 'gpt-5.1' };
+      config = { apiKey: store.openaiApiKey, model: store.openaiModel || providerCatalogs.openai?.recommendedModel || 'gpt-6.3-astra' };
     } else if (activeProviderId === 'azure-openai') {
       config = {
         apiKey: store.azureOpenaiApiKey,
@@ -461,11 +460,21 @@ const LLMProviderSettings: React.FC<LLMProviderSettingsProps> = (props: LLMProvi
         model: store.azureOpenaiModel || 'gpt-4.1-mini'
       };
     } else if (activeProviderId === 'anthropic') {
-      config = { apiKey: store.anthropicApiKey, model: store.anthropicModel || providerCatalogs.anthropic?.recommendedModel || 'claude-sonnet-4-20250514' };
+      config = { apiKey: store.anthropicApiKey, model: store.anthropicModel || providerCatalogs.anthropic?.recommendedModel || 'claude-sonnet-5.6' };
     } else if (activeProviderId === 'xai') {
-      config = { apiKey: store.xaiApiKey, model: store.xaiModel || providerCatalogs.xai?.recommendedModel || 'grok-4-fast-reasoning' };
+      config = { apiKey: store.xaiApiKey, model: store.xaiModel || providerCatalogs.xai?.recommendedModel || 'grok-4.7' };
     } else if (activeProviderId === 'groq') {
-      config = { apiKey: store.groqApiKey, model: store.groqModel || providerCatalogs.groq?.recommendedModel || 'llama-3.3-70b-versatile' };
+      config = { apiKey: store.groqApiKey, model: store.groqModel || providerCatalogs.groq?.recommendedModel || 'openai/gpt-oss-120b' };
+    } else if (activeProviderId === 'openrouter') {
+      config = { apiKey: store.openrouterApiKey, model: store.openrouterModel || providerCatalogs.openrouter?.recommendedModel || 'openrouter/auto' };
+    } else if (activeProviderId === 'deepseek') {
+      config = { apiKey: store.deepseekApiKey, model: store.deepseekModel || providerCatalogs.deepseek?.recommendedModel || 'deepseek-v4.1-flash' };
+    } else if (activeProviderId === 'mistral') {
+      config = { apiKey: store.mistralApiKey, model: store.mistralModel || providerCatalogs.mistral?.recommendedModel || 'mistral-large-latest' };
+    } else if (activeProviderId === 'vercel') {
+      config = { apiKey: store.vercelGatewayApiKey, model: store.vercelGatewayModel || providerCatalogs.vercel?.recommendedModel || 'openai/gpt-6.3-astra' };
+    } else if (activeProviderId === 'lmstudio') {
+      config = { baseUrl: store.lmstudioBaseUrl, model: store.lmstudioModel || providerCatalogs.lmstudio?.recommendedModel || 'local-model' };
     }
 
     if (window.electronAPI) {
@@ -504,16 +513,39 @@ const LLMProviderSettings: React.FC<LLMProviderSettingsProps> = (props: LLMProvi
 
               {/* ── Section: AI Provider ────────────────────────────── */}
               <CollapsibleSection icon={<Cloud size={12} />} label="AI Provider" defaultOpen={true}>
-<div className="space-y-3">
-                          <p className="text-[9px] text-white/30 leading-relaxed">
-                            Use Apple Intelligence for on-device summarization, writing, and image generation on macOS.
-                          </p>
-                          <button
-                            className="w-full py-2 bg-white/5 border border-white/10 rounded-lg text-white/60 text-[9px] font-black uppercase tracking-widest hover:bg-white/10 transition-all"
-                          >
-                            Open Apple Intelligence Settings
-                          </button>
-                        </div>
+                <div className="space-y-3">
+                  <p className="text-[9px] text-white/30 leading-relaxed">
+                    Choose which provider powers chat, automations and agent tasks. The selection is saved and used immediately.
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {providers.map((p) => {
+                      const active = activeProviderId === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveProviderId(p.id);
+                            store.setAIProvider(p.id);
+                            if (window.electronAPI) void window.electronAPI.setActiveLLMProvider(p.id);
+                          }}
+                          className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-[10px] font-bold transition-all ${
+                            active
+                              ? 'border-deep-space-accent-neon/40 bg-deep-space-accent-neon/10 text-deep-space-accent-neon'
+                              : 'border-white/5 bg-white/[0.02] text-white/50 hover:bg-white/[0.05] hover:text-white/80'
+                          }`}
+                        >
+                          <span className="truncate">{p.name}</span>
+                          {active && <Check size={11} className="shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="flex items-center gap-2 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2 text-[9px] text-white/30">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Active: <strong className="text-white/70">{providers.find(p => p.id === activeProviderId)?.name || activeProviderId || 'none'}</strong>
+                  </div>
+                </div>
               </CollapsibleSection>
 
               {/* ── Section: Provider Configuration ─────────────────── */}
@@ -996,6 +1028,109 @@ onClick={() => {
                           <RefreshCw size={10} />
                           Fetch Live Model Catalog
                         </button>
+                      </div>
+                    )}
+
+                    {activeProviderId === 'openrouter' && (
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-deep-space-accent-neon mb-1">
+                          <span className="text-base">🧭</span>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-deep-space-accent-neon">OpenRouter Configuration</span>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[9px] text-white/30 uppercase font-bold">OpenRouter API Key</label>
+                          <input
+                            type="password"
+                            placeholder="sk-or-..."
+                            className="w-full bg-black/20 border border-white/5 rounded-lg px-3 py-2.5 text-xs text-white placeholder:text-white/10 outline-none"
+                            value={store.openrouterApiKey || ''}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => store.setOpenrouterApiKey(e.target.value)}
+                          />
+                        </div>
+                        {renderCatalogControls('openrouter', store.openrouterModel, store.setOpenrouterModel, 'openrouter/auto')}
+                      </div>
+                    )}
+
+                    {activeProviderId === 'deepseek' && (
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-deep-space-accent-neon mb-1">
+                          <span className="text-base">🐋</span>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-deep-space-accent-neon">DeepSeek Configuration</span>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[9px] text-white/30 uppercase font-bold">DeepSeek API Key</label>
+                          <input
+                            type="password"
+                            placeholder="sk-..."
+                            className="w-full bg-black/20 border border-white/5 rounded-lg px-3 py-2.5 text-xs text-white placeholder:text-white/10 outline-none"
+                            value={store.deepseekApiKey || ''}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => store.setDeepseekApiKey(e.target.value)}
+                          />
+                        </div>
+                        {renderCatalogControls('deepseek', store.deepseekModel, store.setDeepseekModel, 'deepseek-v4.1-flash')}
+                      </div>
+                    )}
+
+                    {activeProviderId === 'mistral' && (
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-deep-space-accent-neon mb-1">
+                          <span className="text-base">🌬️</span>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-deep-space-accent-neon">Mistral AI Configuration</span>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[9px] text-white/30 uppercase font-bold">Mistral API Key</label>
+                          <input
+                            type="password"
+                            placeholder="Mistral API key"
+                            className="w-full bg-black/20 border border-white/5 rounded-lg px-3 py-2.5 text-xs text-white placeholder:text-white/10 outline-none"
+                            value={store.mistralApiKey || ''}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => store.setMistralApiKey(e.target.value)}
+                          />
+                        </div>
+                        {renderCatalogControls('mistral', store.mistralModel, store.setMistralModel, 'mistral-large-latest')}
+                      </div>
+                    )}
+
+                    {activeProviderId === 'vercel' && (
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-deep-space-accent-neon mb-1">
+                          <span className="text-base">▲</span>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-deep-space-accent-neon">Vercel AI Gateway Configuration</span>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[9px] text-white/30 uppercase font-bold">AI Gateway API Key</label>
+                          <input
+                            type="password"
+                            placeholder="vck_..."
+                            className="w-full bg-black/20 border border-white/5 rounded-lg px-3 py-2.5 text-xs text-white placeholder:text-white/10 outline-none"
+                            value={store.vercelGatewayApiKey || ''}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => store.setVercelGatewayApiKey(e.target.value)}
+                          />
+                        </div>
+                        {renderCatalogControls('vercel', store.vercelGatewayModel, store.setVercelGatewayModel, 'openai/gpt-6.3-astra')}
+                      </div>
+                    )}
+
+                    {activeProviderId === 'lmstudio' && (
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-deep-space-accent-neon mb-1">
+                          <span className="text-base">🖥️</span>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-deep-space-accent-neon">LM Studio (Local)</span>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[9px] text-white/30 uppercase font-bold">Base URL</label>
+                          <input
+                            type="text"
+                            placeholder="http://127.0.0.1:1234/v1"
+                            className="w-full bg-black/20 border border-white/5 rounded-lg px-3 py-2.5 text-xs text-white placeholder:text-white/10 outline-none"
+                            value={store.lmstudioBaseUrl || ''}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => store.setLmstudioBaseUrl(e.target.value)}
+                          />
+                        </div>
+                        {renderCatalogControls('lmstudio', store.lmstudioModel, store.setLmstudioModel, 'local-model')}
+                        <p className="text-[8px] text-white/25 italic">
+                          Start the LM Studio local server (Developer tab → Start Server). No API key is required.
+                        </p>
                       </div>
                     )}
 

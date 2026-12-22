@@ -44,6 +44,10 @@ const API_KEY_MAP = {
   anthropic: 'anthropic_api_key',
   groq: 'groq_api_key',
   xai: 'xai_api_key',
+  openrouter: 'openrouter_api_key',
+  deepseek: 'deepseek_api_key',
+  mistral: 'mistral_api_key',
+  vercel: 'vercel_gateway_api_key',
 };
 
 module.exports = function registerAiHandlers(ipcMain, handlers) {
@@ -88,6 +92,24 @@ module.exports = function registerAiHandlers(ipcMain, handlers) {
     }
     if (providerId === 'groq') {
       if (options.model) store.set('groq_model', options.model);
+    }
+    if (providerId === 'openrouter') {
+      if (options.model) store.set('openrouter_model', options.model);
+      if (options.baseUrl) store.set('openrouter_base_url', options.baseUrl);
+    }
+    if (providerId === 'deepseek') {
+      if (options.model) store.set('deepseek_model', options.model);
+    }
+    if (providerId === 'mistral') {
+      if (options.model) store.set('mistral_model', options.model);
+    }
+    if (providerId === 'vercel') {
+      if (options.model) store.set('vercel_gateway_model', options.model);
+      if (options.baseUrl) store.set('vercel_gateway_base_url', options.baseUrl);
+    }
+    if (providerId === 'lmstudio') {
+      if (options.baseUrl) store.set('lmstudio_base_url', options.baseUrl);
+      if (options.model) store.set('lmstudio_model', options.model);
     }
     if (providerId === 'ollama') {
       if (options.baseUrl) store.set('ollama_base_url', options.baseUrl);
@@ -152,13 +174,17 @@ module.exports = function registerAiHandlers(ipcMain, handlers) {
   });
 
   ipcMain.handle('get-stored-api-keys', async () => {
-    const [openaiKey, geminiKey, anthropicKey, groqKey, xaiKey, azureKey] = await Promise.all([
+    const [openaiKey, geminiKey, anthropicKey, groqKey, xaiKey, azureKey, openrouterKey, deepseekKey, mistralKey, vercelKey] = await Promise.all([
       readApiKey('openai'),
       readApiKey('google'),
       readApiKey('anthropic'),
       readApiKey('groq'),
       readApiKey('xai'),
       readApiKey('azure-openai'),
+      readApiKey('openrouter'),
+      readApiKey('deepseek'),
+      readApiKey('mistral'),
+      readApiKey('vercel'),
     ]);
 
     return {
@@ -176,6 +202,16 @@ module.exports = function registerAiHandlers(ipcMain, handlers) {
       groq_model: store.get('groq_model') || '',
       xai_api_key: xaiKey || store.get('xai_api_key') || '',
       xai_model: store.get('xai_model') || '',
+      openrouter_api_key: openrouterKey || store.get('openrouter_api_key') || '',
+      openrouter_model: store.get('openrouter_model') || '',
+      deepseek_api_key: deepseekKey || store.get('deepseek_api_key') || '',
+      deepseek_model: store.get('deepseek_model') || '',
+      mistral_api_key: mistralKey || store.get('mistral_api_key') || '',
+      mistral_model: store.get('mistral_model') || '',
+      vercel_gateway_api_key: vercelKey || store.get('vercel_gateway_api_key') || '',
+      vercel_gateway_model: store.get('vercel_gateway_model') || '',
+      lmstudio_base_url: store.get('lmstudio_base_url') || 'http://127.0.0.1:1234/v1',
+      lmstudio_model: store.get('lmstudio_model') || '',
       ollama_base_url: store.get('ollama_base_url') || 'http://127.0.0.1:11434',
       ollama_model: store.get('ollama_model') || '',
       ollama_enabled: store.get('ollama_enabled') !== false,

@@ -135,6 +135,26 @@ export interface BrowserState {
     setXaiApiKey: (key: string) => void;
     xaiModel: string;
     setXaiModel: (model: string) => void;
+    openrouterApiKey: string;
+    openrouterModel: string;
+    setOpenrouterApiKey: (key: string) => void;
+    setOpenrouterModel: (model: string) => void;
+    deepseekApiKey: string;
+    deepseekModel: string;
+    setDeepseekApiKey: (key: string) => void;
+    setDeepseekModel: (model: string) => void;
+    mistralApiKey: string;
+    mistralModel: string;
+    setMistralApiKey: (key: string) => void;
+    setMistralModel: (model: string) => void;
+    vercelGatewayApiKey: string;
+    vercelGatewayModel: string;
+    setVercelGatewayApiKey: (key: string) => void;
+    setVercelGatewayModel: (model: string) => void;
+    lmstudioBaseUrl: string;
+    lmstudioModel: string;
+    setLmstudioBaseUrl: (url: string) => void;
+    setLmstudioModel: (model: string) => void;
     setAIProvider: (provider: string) => void;
     setOllamaBaseUrl: (url: string) => void;
     setOllamaModel: (model: string) => void;
@@ -418,7 +438,7 @@ export const useAppStore = create<BrowserState>()(
             // AI settings
             enableAIAssist: false,
             openaiApiKey: '',
-            openaiModel: 'gpt-5.1',
+            openaiModel: 'gpt-6.3-astra',
             azureOpenaiApiKey: '',
             azureOpenaiEndpoint: '',
             azureOpenaiModel: 'gpt-4.1-mini',
@@ -426,11 +446,21 @@ export const useAppStore = create<BrowserState>()(
             geminiModel: MODEL_REGISTRY.google.pro.id,
             geminiFlashModel: MODEL_REGISTRY.google.flash.id,
             anthropicApiKey: '',
-            anthropicModel: 'claude-sonnet-4-20250514',
+            anthropicModel: 'claude-sonnet-5.6',
             groqApiKey: '',
             groqModel: 'llama-3.3-70b-versatile',
             xaiApiKey: '',
-            xaiModel: 'grok-4-fast-reasoning',
+            xaiModel: 'grok-4.7',
+            openrouterApiKey: '',
+            openrouterModel: 'openrouter/auto',
+            deepseekApiKey: '',
+            deepseekModel: 'deepseek-v4.1-flash',
+            mistralApiKey: '',
+            mistralModel: 'mistral-large-latest',
+            vercelGatewayApiKey: '',
+            vercelGatewayModel: 'openai/gpt-6.3-astra',
+            lmstudioBaseUrl: 'http://127.0.0.1:1234/v1',
+            lmstudioModel: '',
             aiProvider: 'ollama',
             ollamaBaseUrl: 'http://127.0.0.1:11434',
             ollamaModel: '',
@@ -867,6 +897,70 @@ export const useAppStore = create<BrowserState>()(
                 set({ xaiModel: model });
                 if (window.electronAPI) {
                     window.electronAPI.configureLLMProvider('xai', { model });
+                }
+            },
+            setOpenrouterApiKey: (key: string) => {
+                set({ openrouterApiKey: key });
+                if (window.electronAPI) {
+                    window.electronAPI.savePersistentData('openrouter_api_key', key);
+                    window.electronAPI.configureLLMProvider('openrouter', { apiKey: key });
+                }
+            },
+            setOpenrouterModel: (model: string) => {
+                set({ openrouterModel: model });
+                if (window.electronAPI) {
+                    window.electronAPI.configureLLMProvider('openrouter', { model });
+                }
+            },
+            setDeepseekApiKey: (key: string) => {
+                set({ deepseekApiKey: key });
+                if (window.electronAPI) {
+                    window.electronAPI.savePersistentData('deepseek_api_key', key);
+                    window.electronAPI.configureLLMProvider('deepseek', { apiKey: key });
+                }
+            },
+            setDeepseekModel: (model: string) => {
+                set({ deepseekModel: model });
+                if (window.electronAPI) {
+                    window.electronAPI.configureLLMProvider('deepseek', { model });
+                }
+            },
+            setMistralApiKey: (key: string) => {
+                set({ mistralApiKey: key });
+                if (window.electronAPI) {
+                    window.electronAPI.savePersistentData('mistral_api_key', key);
+                    window.electronAPI.configureLLMProvider('mistral', { apiKey: key });
+                }
+            },
+            setMistralModel: (model: string) => {
+                set({ mistralModel: model });
+                if (window.electronAPI) {
+                    window.electronAPI.configureLLMProvider('mistral', { model });
+                }
+            },
+            setVercelGatewayApiKey: (key: string) => {
+                set({ vercelGatewayApiKey: key });
+                if (window.electronAPI) {
+                    window.electronAPI.savePersistentData('vercel_gateway_api_key', key);
+                    window.electronAPI.configureLLMProvider('vercel', { apiKey: key });
+                }
+            },
+            setVercelGatewayModel: (model: string) => {
+                set({ vercelGatewayModel: model });
+                if (window.electronAPI) {
+                    window.electronAPI.configureLLMProvider('vercel', { model });
+                }
+            },
+            setLmstudioBaseUrl: (url: string) => {
+                set({ lmstudioBaseUrl: url });
+                if (window.electronAPI) {
+                    window.electronAPI.configureLLMProvider('lmstudio', { baseUrl: url });
+                }
+            },
+            setLmstudioModel: (model: string) => {
+                set({ lmstudioModel: model });
+                if (window.electronAPI) {
+                    window.electronAPI.configureLLMProvider('lmstudio', { model });
                 }
             },
             setAIProvider: (provider: string) => {
@@ -1416,6 +1510,46 @@ if (typeof window !== 'undefined' && window.electronAPI) {
             if (keys.xai_model) {
                 useAppStore.getState().setXaiModel(keys.xai_model);
                 window.electronAPI.configureLLMProvider('xai', { model: keys.xai_model });
+            }
+            if (keys.openrouter_api_key) {
+                useAppStore.getState().setOpenrouterApiKey(keys.openrouter_api_key);
+                window.electronAPI.configureLLMProvider('openrouter', { apiKey: keys.openrouter_api_key });
+            }
+            if (keys.openrouter_model) {
+                useAppStore.getState().setOpenrouterModel(keys.openrouter_model);
+                window.electronAPI.configureLLMProvider('openrouter', { model: keys.openrouter_model });
+            }
+            if (keys.deepseek_api_key) {
+                useAppStore.getState().setDeepseekApiKey(keys.deepseek_api_key);
+                window.electronAPI.configureLLMProvider('deepseek', { apiKey: keys.deepseek_api_key });
+            }
+            if (keys.deepseek_model) {
+                useAppStore.getState().setDeepseekModel(keys.deepseek_model);
+                window.electronAPI.configureLLMProvider('deepseek', { model: keys.deepseek_model });
+            }
+            if (keys.mistral_api_key) {
+                useAppStore.getState().setMistralApiKey(keys.mistral_api_key);
+                window.electronAPI.configureLLMProvider('mistral', { apiKey: keys.mistral_api_key });
+            }
+            if (keys.mistral_model) {
+                useAppStore.getState().setMistralModel(keys.mistral_model);
+                window.electronAPI.configureLLMProvider('mistral', { model: keys.mistral_model });
+            }
+            if (keys.vercel_gateway_api_key) {
+                useAppStore.getState().setVercelGatewayApiKey(keys.vercel_gateway_api_key);
+                window.electronAPI.configureLLMProvider('vercel', { apiKey: keys.vercel_gateway_api_key });
+            }
+            if (keys.vercel_gateway_model) {
+                useAppStore.getState().setVercelGatewayModel(keys.vercel_gateway_model);
+                window.electronAPI.configureLLMProvider('vercel', { model: keys.vercel_gateway_model });
+            }
+            if (keys.lmstudio_base_url) {
+                useAppStore.getState().setLmstudioBaseUrl(keys.lmstudio_base_url);
+                window.electronAPI.configureLLMProvider('lmstudio', { baseUrl: keys.lmstudio_base_url });
+            }
+            if (keys.lmstudio_model) {
+                useAppStore.getState().setLmstudioModel(keys.lmstudio_model);
+                window.electronAPI.configureLLMProvider('lmstudio', { model: keys.lmstudio_model });
             }
             if (keys.ollama_base_url) {
                 useAppStore.getState().setOllamaBaseUrl(keys.ollama_base_url);

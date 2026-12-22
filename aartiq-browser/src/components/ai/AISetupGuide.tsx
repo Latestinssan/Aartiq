@@ -64,6 +64,8 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
     anthropicApiKey,
     groqApiKey,
     xaiApiKey,
+    openrouterApiKey,
+    lmstudioBaseUrl,
     ollamaBaseUrl,
   } = useAppStore();
 
@@ -130,7 +132,7 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         'Name your key and set permissions',
         'Copy the key (starts with sk-)',
         'Paste it in the API key field above',
-        'We recommend gpt-5.1 or gpt-4.1 for best results'
+        'We recommend gpt-6.3-astra or gpt-6.2-sol for best results'
       ]
     },
     google: {
@@ -141,7 +143,7 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         'Select "Create API key in new project"',
         'Copy your API key (starts with AIza...)',
         'Paste in the API key field above',
-        'Recommended: gemini-2.5-pro or gemini-2.5-flash'
+        'Recommended: gemini-4-carbon (flagship) or gemini-3.8-flash (fast)'
       ]
     },
     anthropic: {
@@ -152,7 +154,7 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         'Name your key and set organization',
         'Copy the key (starts with sk-ant-...)',
         'Paste in the API key field above',
-        'Recommended: claude-sonnet-4-20250514 or claude-opus-4'
+        'Recommended: claude-sonnet-5.6 or claude-opus-5.6'
       ]
     },
     groq: {
@@ -163,7 +165,7 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         'Name your key (e.g., Aartiq)',
         'Copy the key (starts with gsk_...)',
         'Paste in the API key field above',
-        'Recommended: llama-3.3-70b-versatile (ultra-fast LPU)'
+        'Recommended: openai/gpt-oss-120b (ultra-fast LPU)'
       ]
     },
     xai: {
@@ -174,7 +176,29 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         'Name your key and select permissions',
         'Copy the key (starts with xai-...)',
         'Paste in the API key field above',
-        'Recommended: grok-4-fast-reasoning'
+        'Recommended: grok-4.7'
+      ]
+    },
+    openrouter: {
+      url: 'https://openrouter.ai/keys',
+      steps: [
+        'Go to openrouter.ai/keys',
+        'Click "Create Key"',
+        'Name your key (e.g. Aartiq) and copy it (starts with sk-or-)',
+        'Paste in the API key field above',
+        'Recommended: openrouter/auto for automatic model routing',
+        'OpenRouter gives you OpenRouter, Anthropic, OpenAI, Google, xAI, DeepSeek, Mistral, Qwen and more with one key'
+      ]
+    },
+    lmstudio: {
+      url: 'https://lmstudio.ai/',
+      steps: [
+        'Download and install LM Studio from lmstudio.ai',
+        'Search for and download a GGUF model (e.g. Qwen, Llama, Mistral)',
+        'Open the Developer tab and click "Start Server"',
+        'The server runs at http://127.0.0.1:1234 by default',
+        'Enter that URL above and pick the loaded model',
+        'No API key is needed for local LM Studio'
       ]
     },
     'azure-openai': {
@@ -185,7 +209,7 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         'Go to "Keys and Endpoint" in your resource',
         'Copy one of the keys and the endpoint URL',
         'Paste both in the API key and Base URL fields',
-        'Deploy a model (gpt-4, gpt-4o) and use deployment name as model'
+        'Deploy a model (e.g. gpt-6.3-astra) and use deployment name as model'
       ]
     },
     'google-flash': {
@@ -196,7 +220,7 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         'Select "Create API key in new project"',
         'Copy your API key (starts with AIza...)',
         'Paste in the API key field above',
-        'Recommended: gemini-2.5-flash (fast & free tier available)'
+        'Recommended: gemini-3.8-flash (fast & free tier available)'
       ]
     },
     'claude-mcp': {
@@ -265,7 +289,25 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
         } else {
           message = 'Please add a valid xAI key (starts with xai-).';
         }
-
+      } else if (providerId === 'openrouter') {
+        if (openrouterApiKey && openrouterApiKey.startsWith('sk-or-')) {
+          success = true;
+          message = 'OpenRouter API key configured!';
+        } else {
+          message = 'Please add a valid OpenRouter key (starts with sk-or-).';
+        }
+      } else if (providerId === 'lmstudio') {
+        try {
+          const res = await fetch(`${(lmstudioBaseUrl || 'http://127.0.0.1:1234/v1').replace(/\/+$/, '')}/models`);
+          if (res.ok) {
+            success = true;
+            message = 'LM Studio server connected!';
+          } else {
+            message = 'LM Studio not responding. Is the server running?';
+          }
+        } catch (e) {
+          message = 'Cannot connect to LM Studio. Start the server in its Developer tab.';
+        }
       } else if (providerId === 'azure-openai') {
         success = true;
         message = 'Azure OpenAI configured!';
@@ -303,6 +345,12 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
     }
     if (providerId === 'xai') {
       return xaiApiKey && xaiApiKey.startsWith('xai-') ? 'configured' : 'missing';
+    }
+    if (providerId === 'openrouter') {
+      return openrouterApiKey && openrouterApiKey.length > 5 ? 'configured' : 'missing';
+    }
+    if (providerId === 'lmstudio') {
+      return lmstudioBaseUrl ? 'configured' : 'missing';
     }
     if (providerId === 'azure-openai') {
       return 'configured';
@@ -406,47 +454,63 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
       url: 'https://aistudio.google.com/app/apikey', 
       icon: <Sparkles size={16} className="text-deep-space-accent-neon" />, 
       desc: 'Best reasoning + 1M token context',
-      recommended: 'gemini-2.5-pro (auto-updated)'
+      recommended: 'gemini-4-carbon (auto-updated)'
     },
-    { 
-      id: 'google-flash', 
-      name: 'Google Gemini Flash', 
-      url: 'https://aistudio.google.com/app/apikey', 
-      icon: <Sparkles size={16} className="text-cyan-400" />, 
+    {
+      id: 'google-flash',
+      name: 'Google Gemini Flash',
+      url: 'https://aistudio.google.com/app/apikey',
+      icon: <Sparkles size={16} className="text-cyan-400" />,
       desc: 'Fast + free tier available',
-      recommended: 'gemini-2.5-flash'
+      recommended: 'gemini-3.8-flash'
     },
-    { 
-      id: 'openai', 
-      name: 'OpenAI (GPT-4/5)', 
-      url: 'https://platform.openai.com/api-keys', 
-      icon: <Cloud size={16} className="text-emerald-400" />, 
+    {
+      id: 'openai',
+      name: 'OpenAI (GPT-6)',
+      url: 'https://platform.openai.com/api-keys',
+      icon: <Cloud size={16} className="text-emerald-400" />,
       desc: 'Industry standard reasoning',
-      recommended: 'gpt-5.1'
+      recommended: 'gpt-6.3-astra'
     },
-    { 
-      id: 'anthropic', 
-      name: 'Anthropic Claude', 
-      url: 'https://console.anthropic.com/settings/keys', 
-      icon: <Shield size={16} className="text-amber-400" />, 
+    {
+      id: 'anthropic',
+      name: 'Anthropic Claude',
+      url: 'https://console.anthropic.com/settings/keys',
+      icon: <Shield size={16} className="text-amber-400" />,
       desc: 'Superior coding & analysis',
-      recommended: 'claude-sonnet-4-20250514'
+      recommended: 'claude-sonnet-5.6'
     },
-    { 
-      id: 'groq', 
-      name: 'Groq (LPU)', 
-      url: 'https://console.groq.com/keys', 
-      icon: <Cpu size={16} className="text-orange-400" />, 
+    {
+      id: 'openrouter',
+      name: 'OpenRouter',
+      url: 'https://openrouter.ai/keys',
+      icon: <Globe size={16} className="text-fuchsia-400" />,
+      desc: 'One key for hundreds of models',
+      recommended: 'openrouter/auto'
+    },
+    {
+      id: 'lmstudio',
+      name: 'LM Studio (Local)',
+      url: 'https://lmstudio.ai/',
+      icon: <Cpu size={16} className="text-cyan-400" />,
+      desc: 'Run GGUF models locally - no key',
+      recommended: 'Loaded local model'
+    },
+    {
+      id: 'groq',
+      name: 'Groq (LPU)',
+      url: 'https://console.groq.com/keys',
+      icon: <Cpu size={16} className="text-orange-400" />,
       desc: 'Ultra-fast inference - Free tier',
-      recommended: 'llama-3.3-70b-versatile'
+      recommended: 'openai/gpt-oss-120b'
     },
-    { 
-      id: 'xai', 
-      name: 'xAI Grok', 
-      url: 'https://console.x.ai/', 
-      icon: <Cpu size={16} className="text-purple-400" />, 
+    {
+      id: 'xai',
+      name: 'xAI Grok',
+      url: 'https://console.x.ai/',
+      icon: <Cpu size={16} className="text-purple-400" />,
       desc: 'Real-time knowledge + wit',
-      recommended: 'grok-4-fast-reasoning'
+      recommended: 'grok-4.7'
     },
     { 
       id: 'azure-openai', 

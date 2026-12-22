@@ -283,7 +283,13 @@ const AutomationSettings = () => {
              store.aiProvider === 'azure-openai' ? store.azureOpenaiModel :
              store.aiProvider === 'anthropic' ? store.anthropicModel :
              store.aiProvider === 'openai' ? store.openaiModel :
-             store.aiProvider === 'groq' ? store.groqModel : '',
+             store.aiProvider === 'groq' ? store.groqModel :
+             store.aiProvider === 'xai' ? store.xaiModel :
+             store.aiProvider === 'openrouter' ? store.openrouterModel :
+             store.aiProvider === 'deepseek' ? store.deepseekModel :
+             store.aiProvider === 'mistral' ? store.mistralModel :
+             store.aiProvider === 'vercel' ? store.vercelGatewayModel :
+             store.aiProvider === 'lmstudio' ? store.lmstudioModel : '',
     });
     setCustomCron(false);
     setFrequency('daily');

@@ -993,11 +993,16 @@ export default function Home() {
     switch (providerId) {
       case 'google-flash': return store.geminiFlashModel || getRecommendedGeminiModel('google-flash');
       case 'google': return store.geminiModel || getRecommendedGeminiModel('google');
-      case 'openai': return store.openaiModel || 'gpt-4o';
+      case 'openai': return store.openaiModel || 'gpt-6.3-astra';
       case 'azure-openai': return store.azureOpenaiModel || 'gpt-4.1-mini';
-      case 'anthropic': return store.anthropicModel || 'claude-sonnet-4-20250514';
-      case 'xai': return store.xaiModel || 'grok-4-fast-reasoning';
-      case 'groq': return store.groqModel || 'llama-3.3-70b-versatile';
+      case 'anthropic': return store.anthropicModel || 'claude-sonnet-5.6';
+      case 'xai': return store.xaiModel || 'grok-4.7';
+      case 'groq': return store.groqModel || 'openai/gpt-oss-120b';
+      case 'openrouter': return store.openrouterModel || 'openrouter/auto';
+      case 'deepseek': return store.deepseekModel || 'deepseek-v4.1-flash';
+      case 'mistral': return store.mistralModel || 'mistral-large-latest';
+      case 'vercel': return store.vercelGatewayModel || 'openai/gpt-6.3-astra';
+      case 'lmstudio': return store.lmstudioModel || 'local-model';
       case 'ollama': return store.ollamaModel;
       default: return providerId;
     }
@@ -1009,6 +1014,11 @@ export default function Home() {
     store.groqModel,
     store.openaiModel,
     store.xaiModel,
+    store.openrouterModel,
+    store.deepseekModel,
+    store.mistralModel,
+    store.vercelGatewayModel,
+    store.lmstudioModel,
     store.ollamaModel,
   ]);
 

@@ -5,12 +5,16 @@ import { useAppStore } from '@/store/useAppStore';
 import { Key, Check, ChevronDown, ChevronUp, ExternalLink, Cpu, Sparkles } from 'lucide-react';
 
 const PROVIDER_PRIORITY_MODELS: Record<string, string[]> = {
-    google: ['gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-pro-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'],
-    'google-flash': ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-2.0-flash'],
-    openai: ['gpt-5.1', 'gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'],
-    anthropic: ['claude-sonnet-4-20250514', 'claude-sonnet-4', 'claude-opus-4-1', 'claude-opus-4', 'claude-3-7-sonnet-latest', 'claude-3-5-haiku-latest'],
+    google: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash'],
+    'google-flash': ['gemini-helium', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+    openai: ['gpt-6.3-astra', 'gpt-6.2-astra-pro', 'gpt-6.2-astra', 'gpt-6.2-sol-pro', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna-pro'],
+    anthropic: ['claude-opus-5.6', 'claude-sonnet-5.6', 'claude-fable-5.2', 'claude-mythos-5.2', 'claude-haiku-5.5', 'claude-sonnet-5.5', 'claude-opus-5.5'],
     groq: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'moonshotai/kimi-k2', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gemma2-9b-it'],
-    xai: ['grok-4-fast-reasoning', 'grok-4-fast-non-reasoning', 'grok-4', 'grok-3', 'grok-2'],
+    xai: ['grok-4.7', 'grok-4.6', 'grok-4.5', 'grok-4.3', 'grok-4.20', 'grok-4-fast-reasoning', 'grok-4'],
+    openrouter: ['openrouter/auto', 'anthropic/claude-sonnet-5.6', 'openai/gpt-6.3-astra', 'google/gemini-4-carbon', 'x-ai/grok-4.7', 'deepseek/deepseek-v4.1-flash', 'meta/muse-glimmer-1.5'],
+    deepseek: ['deepseek-v4-pro', 'deepseek-v4.1-flash', 'deepseek-v4-flash', 'deepseek-v3.2', 'deepseek-chat'],
+    mistral: ['mistral-large-latest', 'mistral-medium-latest', 'mistral-small-latest', 'codestral-latest', 'ministral-8b-latest', 'mistral-5-flash', 'mistral-5-nano'],
+    vercel: ['openai/gpt-6.3-astra', 'anthropic/claude-sonnet-5.6', 'google/gemini-4-carbon', 'xai/grok-4.7', 'deepseek/deepseek-v4.1-flash', 'openrouter/auto'],
 };
 
 const PROVIDER_DOCS: Record<string, string> = {
@@ -20,6 +24,11 @@ const PROVIDER_DOCS: Record<string, string> = {
     anthropic: 'https://docs.anthropic.com/en/docs/about-claude/models',
     groq: 'https://console.groq.com/docs/api-reference',
     xai: 'https://docs.x.ai/docs/api-reference',
+    openrouter: 'https://openrouter.ai/docs',
+    deepseek: 'https://api-docs.deepseek.com/',
+    mistral: 'https://docs.mistral.ai/',
+    vercel: 'https://vercel.com/docs/ai-gateway',
+    lmstudio: 'https://lmstudio.ai/docs/app/api/endpoints/openai',
 };
 
 const PROVIDER_COLORS: Record<string, string> = {
@@ -29,6 +38,11 @@ const PROVIDER_COLORS: Record<string, string> = {
     anthropic: 'from-orange-500/20 to-amber-500/20 border-orange-500/20',
     groq: 'from-purple-500/20 to-violet-500/20 border-purple-500/20',
     xai: 'from-sky-500/20 to-cyan-500/20 border-sky-500/20',
+    openrouter: 'from-fuchsia-500/20 to-pink-500/20 border-fuchsia-500/20',
+    deepseek: 'from-indigo-500/20 to-blue-500/20 border-indigo-500/20',
+    mistral: 'from-amber-500/20 to-orange-500/20 border-amber-500/20',
+    vercel: 'from-zinc-500/20 to-slate-500/20 border-zinc-500/20',
+    lmstudio: 'from-cyan-500/20 to-blue-500/20 border-cyan-500/20',
     ollama: 'from-zinc-500/20 to-gray-500/20 border-zinc-500/20',
     'azure-openai': 'from-blue-600/20 to-indigo-500/20 border-blue-600/20',
 };
@@ -40,6 +54,11 @@ const PROVIDER_ICONS: Record<string, string> = {
     anthropic: '🟠',
     groq: '🟣',
     xai: '💫',
+    openrouter: '🧭',
+    deepseek: '🐋',
+    mistral: '🌬️',
+    vercel: '▲',
+    lmstudio: '🖥️',
     ollama: '🦙',
     'azure-openai': '🔷',
 };
@@ -220,6 +239,79 @@ const ApiKeysSettings = () => {
             model: store.xaiModel || '',
             setModel: store.setXaiModel,
             placeholder: 'xai-...',
+        },
+        {
+            id: 'openrouter',
+            name: 'OpenRouter',
+            apiKey: store.openrouterApiKey || '',
+            setApiKey: store.setOpenrouterApiKey,
+            model: store.openrouterModel || '',
+            setModel: store.setOpenrouterModel,
+            placeholder: 'sk-or-...',
+        },
+        {
+            id: 'deepseek',
+            name: 'DeepSeek',
+            apiKey: store.deepseekApiKey || '',
+            setApiKey: store.setDeepseekApiKey,
+            model: store.deepseekModel || '',
+            setModel: store.setDeepseekModel,
+            placeholder: 'sk-...',
+        },
+        {
+            id: 'mistral',
+            name: 'Mistral AI',
+            apiKey: store.mistralApiKey || '',
+            setApiKey: store.setMistralApiKey,
+            model: store.mistralModel || '',
+            setModel: store.setMistralModel,
+            placeholder: '...',
+        },
+        {
+            id: 'vercel',
+            name: 'Vercel AI Gateway',
+            apiKey: store.vercelGatewayApiKey || '',
+            setApiKey: store.setVercelGatewayApiKey,
+            model: store.vercelGatewayModel || '',
+            setModel: store.setVercelGatewayModel,
+            placeholder: 'vck_...',
+        },
+        {
+            id: 'lmstudio',
+            name: 'LM Studio (Local)',
+            apiKey: '',
+            setApiKey: () => {},
+            model: store.lmstudioModel || '',
+            setModel: store.setLmstudioModel,
+            placeholder: '',
+            extraFields: (
+                <div className="space-y-3">
+                    <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-widest text-white/30 mb-1.5">
+                            Base URL
+                        </label>
+                        <input
+                            type="text"
+                            value={store.lmstudioBaseUrl || 'http://127.0.0.1:1234/v1'}
+                            onChange={(e) => store.setLmstudioBaseUrl(e.target.value)}
+                            placeholder="http://127.0.0.1:1234/v1"
+                            className="w-full bg-black/40 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400/50 transition-all placeholder:text-white/20"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-widest text-white/30 mb-1.5">
+                            Model ID
+                        </label>
+                        <input
+                            type="text"
+                            value={store.lmstudioModel || ''}
+                            onChange={(e) => store.setLmstudioModel(e.target.value)}
+                            placeholder="e.g. lmstudio-community/qwen2.5-7b-instruct"
+                            className="w-full bg-black/40 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400/50 transition-all placeholder:text-white/20"
+                        />
+                    </div>
+                </div>
+            ),
         },
         {
             id: 'azure-openai',

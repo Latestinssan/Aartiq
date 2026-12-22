@@ -15,7 +15,13 @@ export type LLMProviderId =
   | 'ollama'
   | 'openrouter'
   | 'cerebras'
-  | 'llama';
+  | 'llama'
+  | 'mistral'
+  | 'qwen'
+  | 'cohere'
+  | 'perplexity'
+  | 'vercel'
+  | 'lmstudio';
 
 export interface LLMFactoryConfig {
   provider: LLMProviderId;
@@ -82,16 +88,22 @@ interface ProviderInfo {
 }
 
 const PROVIDER_INFO: Record<LLMProviderId, ProviderInfo> = {
-  openai: { defaultModel: 'gpt-4o', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.openai.com/v1' },
-  azure: { defaultModel: 'gpt-4o', supportsStreaming: true, supportsReasoning: true, baseUrl: '' },
-  anthropic: { defaultModel: 'claude-sonnet-4-20250514', supportsStreaming: true, supportsReasoning: false, baseUrl: 'https://api.anthropic.com/v1' },
-  deepseek: { defaultModel: 'deepseek-chat', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.deepseek.com/v1' },
-  gemini: { defaultModel: 'gemini-2.0-flash', supportsStreaming: true, supportsReasoning: false, baseUrl: 'https://generativelanguage.googleapis.com/v1beta' },
-  groq: { defaultModel: 'llama-3.3-70b-versatile', supportsStreaming: true, supportsReasoning: false, baseUrl: 'https://api.groq.com/openai/v1' },
+  openai: { defaultModel: 'gpt-6.3-astra', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.openai.com/v1' },
+  azure: { defaultModel: 'gpt-6.3-astra', supportsStreaming: true, supportsReasoning: true, baseUrl: '' },
+  anthropic: { defaultModel: 'claude-sonnet-5.6', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.anthropic.com/v1' },
+  deepseek: { defaultModel: 'deepseek-v4.1-flash', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.deepseek.com/v1' },
+  gemini: { defaultModel: 'gemini-4-carbon', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://generativelanguage.googleapis.com/v1beta' },
+  groq: { defaultModel: 'openai/gpt-oss-120b', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.groq.com/openai/v1' },
   ollama: { defaultModel: 'llama3.2', supportsStreaming: true, supportsReasoning: false, baseUrl: 'http://localhost:11434/v1' },
-  openrouter: { defaultModel: 'openai/gpt-4o', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://openrouter.ai/api/v1' },
+  openrouter: { defaultModel: 'openrouter/auto', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://openrouter.ai/api/v1' },
   cerebras: { defaultModel: 'llama3.1-8b', supportsStreaming: true, supportsReasoning: false, baseUrl: 'https://api.cerebras.ai/v1' },
   llama: { defaultModel: 'llama-3.2-3b', supportsStreaming: true, supportsReasoning: false, baseUrl: 'http://localhost:8080/v1' },
+  mistral: { defaultModel: 'mistral-large-latest', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.mistral.ai/v1' },
+  qwen: { defaultModel: 'qwen3.8-max', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1' },
+  cohere: { defaultModel: 'command-a-plus', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.cohere.ai/compatibility/v1' },
+  perplexity: { defaultModel: 'sonar-pro', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://api.perplexity.ai' },
+  vercel: { defaultModel: 'openai/gpt-6.3-astra', supportsStreaming: true, supportsReasoning: true, baseUrl: 'https://ai-gateway.vercel.sh/v1' },
+  lmstudio: { defaultModel: 'local-model', supportsStreaming: true, supportsReasoning: true, baseUrl: 'http://127.0.0.1:1234/v1' },
 };
 
 // ---------------------------------------------------------------------------
@@ -144,6 +156,10 @@ async function openaiCompatibleGenerate(
   if (providerId === 'anthropic') {
     headers['x-api-key'] = config.apiKey || '';
     headers['anthropic-version'] = '2023-06-01';
+  }
+  if (providerId === 'openrouter') {
+    headers['HTTP-Referer'] = 'https://aartiq.ponsrischool.in';
+    headers['X-Title'] = 'Aartiq';
   }
 
   const response = await fetch(`${baseUrl}/chat/completions`, {

@@ -50,35 +50,35 @@ class ModelSelector {
                 requiresApiKey: false,
                 tier: 'Free',
                 models: [
-                    { id: 'gemini-2.0-flash', name: 'Gemini 2.0 Flash', recommended: true },
-                    { id: 'gemini-1.5-flash', name: 'Gemini 1.5 Flash' },
-                    { id: 'gemini-1.5-pro', name: 'Gemini 1.5 Pro' },
-                    { id: 'gemini-1.0-pro', name: 'Gemini 1.0 Pro' }
+                    { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', recommended: true },
+                    { id: 'gemini-4-neon', name: 'Gemini 4 Neon' },
+                    { id: 'gemini-helium', name: 'Gemini Helium' },
+                    { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', fast: true }
                 ]
             },
             {
                 id: 'openai',
                 name: 'OpenAI',
-                description: 'GPT-4 and GPT-4o models',
+                description: 'GPT-6 and reasoning models',
                 icon: '☁️',
                 requiresApiKey: true,
                 models: [
-                    { id: 'gpt-4o', name: 'GPT-4o', recommended: true },
-                    { id: 'gpt-4o-mini', name: 'GPT-4o Mini', fast: true },
-                    { id: 'gpt-4-turbo', name: 'GPT-4 Turbo' },
-                    { id: 'gpt-3.5-turbo', name: 'GPT-3.5 Turbo', fast: true }
+                    { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', recommended: true },
+                    { id: 'gpt-6.2-astra', name: 'GPT-6.2 Astra' },
+                    { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', fast: true },
+                    { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra' }
                 ]
             },
             {
                 id: 'anthropic',
                 name: 'Anthropic Claude',
-                description: 'Claude 3.5 Sonnet and family',
+                description: 'Claude 5.6 family',
                 icon: '🤖',
                 requiresApiKey: true,
                 models: [
-                    { id: 'claude-3-5-sonnet-20241022', name: 'Claude 3.5 Sonnet', recommended: true },
-                    { id: 'claude-3-opus-20240229', name: 'Claude 3 Opus' },
-                    { id: 'claude-3-haiku-20240307', name: 'Claude 3 Haiku', fast: true }
+                    { id: 'claude-sonnet-5.6', name: 'Claude Sonnet 5.6', recommended: true },
+                    { id: 'claude-opus-5.6', name: 'Claude Opus 5.6' },
+                    { id: 'claude-haiku-5.5', name: 'Claude Haiku 5.5', fast: true }
                 ]
             },
             {
@@ -89,9 +89,84 @@ class ModelSelector {
                 requiresApiKey: false,
                 tier: 'Free tier',
                 models: [
-                    { id: 'llama-3.1-70b-versatile', name: 'Llama 3.1 70B', recommended: true },
-                    { id: 'mixtral-8x7b-32768', name: 'Mixtral 8x7B', fast: true },
-                    { id: 'gemma2-9b-it', name: 'Gemma 2 9B', fast: true }
+                    { id: 'openai/gpt-oss-120b', name: 'GPT-OSS 120B', recommended: true },
+                    { id: 'openai/gpt-oss-20b', name: 'GPT-OSS 20B', fast: true },
+                    { id: 'moonshotai/kimi-k2', name: 'Kimi K2' },
+                    { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B' }
+                ]
+            },
+            {
+                id: 'xai',
+                name: 'xAI Grok',
+                description: 'Grok 4 family',
+                icon: '💫',
+                requiresApiKey: true,
+                models: [
+                    { id: 'grok-4.7', name: 'Grok 4.7', recommended: true },
+                    { id: 'grok-4.6', name: 'Grok 4.6' },
+                    { id: 'grok-4-fast-reasoning', name: 'Grok 4 Fast Reasoning', fast: true }
+                ]
+            },
+            {
+                id: 'openrouter',
+                name: 'OpenRouter',
+                description: 'One key for hundreds of models',
+                icon: '🧭',
+                requiresApiKey: true,
+                models: [
+                    { id: 'openrouter/auto', name: 'Auto Router', recommended: true },
+                    { id: 'anthropic/claude-sonnet-5.6', name: 'Claude Sonnet 5.6' },
+                    { id: 'openai/gpt-6.3-astra', name: 'GPT-6.3 Astra' },
+                    { id: 'google/gemini-4-carbon', name: 'Gemini 4 Carbon' },
+                    { id: 'x-ai/grok-4.7', name: 'Grok 4.7' },
+                    { id: 'deepseek/deepseek-v4.1-flash', name: 'DeepSeek V4.1 Flash', fast: true }
+                ]
+            },
+            {
+                id: 'deepseek',
+                name: 'DeepSeek',
+                description: 'Reasoning and coding models',
+                icon: '🐋',
+                requiresApiKey: true,
+                models: [
+                    { id: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro', recommended: true },
+                    { id: 'deepseek-v4.1-flash', name: 'DeepSeek V4.1 Flash', fast: true },
+                    { id: 'deepseek-v3.2', name: 'DeepSeek V3.2' }
+                ]
+            },
+            {
+                id: 'mistral',
+                name: 'Mistral AI',
+                description: 'European frontier models',
+                icon: '🌬️',
+                requiresApiKey: true,
+                models: [
+                    { id: 'mistral-large-latest', name: 'Mistral Large', recommended: true },
+                    { id: 'mistral-small-latest', name: 'Mistral Small', fast: true },
+                    { id: 'codestral-latest', name: 'Codestral' }
+                ]
+            },
+            {
+                id: 'vercel',
+                name: 'Vercel AI Gateway',
+                description: 'Unified gateway to every major provider',
+                icon: '▲',
+                requiresApiKey: true,
+                models: [
+                    { id: 'openai/gpt-6.3-astra', name: 'GPT-6.3 Astra', recommended: true },
+                    { id: 'anthropic/claude-sonnet-5.6', name: 'Claude Sonnet 5.6' },
+                    { id: 'google/gemini-4-carbon', name: 'Gemini 4 Carbon' },
+                    { id: 'xai/grok-4.7', name: 'Grok 4.7' }
+                ]
+            },
+            {
+                id: 'lmstudio',
+                name: 'LM Studio (Local)',
+                description: 'Run GGUF models locally with LM Studio',
+                icon: '🖥️',
+                requiresApiKey: false,
+                models: [
+                    { id: 'local-model', name: 'Loaded model (auto)', recommended: true }
                 ]
             },
             {
@@ -180,12 +255,12 @@ class ModelSelector {
     selectModel(taskType) {
         // Smart model selection based on task type
         const recommendations = {
-            'ai-prompt': { provider: 'gemini', model: 'gemini-2.0-flash' },
-            'web-scrape': { provider: 'gemini', model: 'gemini-2.0-flash' },
+            'ai-prompt': { provider: 'gemini', model: 'gemini-3.8-flash' },
+            'web-scrape': { provider: 'gemini', model: 'gemini-3.8-flash' },
             'pdf-generate': { provider: 'ollama', model: '' },
-            'shell': { provider: 'gemini', model: 'gemini-2.0-flash' },
-            'workflow': { provider: 'gemini', model: 'gemini-2.0-flash' },
-            'daily-brief': { provider: 'gemini', model: 'gemini-2.0-flash' }
+            'shell': { provider: 'gemini', model: 'gemini-3.8-flash' },
+            'workflow': { provider: 'gemini', model: 'gemini-3.8-flash' },
+            'daily-brief': { provider: 'gemini', model: 'gemini-3.8-flash' }
         };
 
         // Check if Ollama is preferred and available

@@ -89,7 +89,7 @@ const providerCards = [
   {
     id: 'openai',
     title: 'OpenAI API',
-    description: 'Connect GPT-4o and GPT-4 for strong general chat and coding.',
+    description: 'Connect the GPT-6 family for strong general chat and coding.',
     cta: 'Connect OpenAI',
     accent: 'from-violet-400/18 to-violet-400/5',
     link: 'https://platform.openai.com/api-keys',
@@ -98,7 +98,7 @@ const providerCards = [
   {
     id: 'google',
     title: 'Gemini API',
-    description: 'Best cloud reasoning with huge context windows (up to 2M).',
+    description: 'Gemini 4 Carbon / Neon / Helium with huge context windows.',
     cta: 'Connect Gemini',
     accent: 'from-emerald-400/18 to-emerald-400/5',
     link: 'https://aistudio.google.com/app/apikey',
@@ -107,11 +107,29 @@ const providerCards = [
   {
     id: 'anthropic',
     title: 'Claude API',
-    description: 'Superior coding, analysis, and human-like reasoning.',
+    description: 'Claude 5.6 family for coding, analysis, and long context.',
     cta: 'Connect Claude',
     accent: 'from-amber-400/18 to-amber-400/5',
     link: 'https://console.anthropic.com/settings/keys',
     type: 'cloud'
+  },
+  {
+    id: 'openrouter',
+    title: 'OpenRouter',
+    description: 'One key for hundreds of models across every major provider.',
+    cta: 'Connect OpenRouter',
+    accent: 'from-fuchsia-400/18 to-fuchsia-400/5',
+    link: 'https://openrouter.ai/keys',
+    type: 'cloud'
+  },
+  {
+    id: 'lmstudio',
+    title: 'LM Studio',
+    description: 'Run GGUF models locally with LM Studio’s OpenAI-compatible server.',
+    cta: 'Connect LM Studio',
+    accent: 'from-cyan-400/18 to-cyan-400/5',
+    link: 'https://lmstudio.ai/',
+    type: 'local'
   },
   {
     id: 'groq',
@@ -283,7 +301,7 @@ export const StartupSetupUI = ({ onComplete }: { onComplete: () => void }) => {
         const models = modelsData.data?.filter((m: any) => m.id.includes('gpt')).map((m: any) => m.id) || [];
         setFetchedModels(models);
         const chatData = await testChatCompletion('https://api.openai.com/v1/chat/completions', {
-          model: 'gpt-4o-mini', messages: [{ role: 'user', content: '123+123' }], max_tokens: 50,
+          model: 'gpt-6.2-sol', messages: [{ role: 'user', content: '123+123' }], max_tokens: 50,
         }, { 'Authorization': `Bearer ${store.openaiApiKey}` });
         extractTextAndCheck(chatData.choices?.[0]?.message?.content || '');
         setVerifiedProvider(providerId);
@@ -308,7 +326,7 @@ export const StartupSetupUI = ({ onComplete }: { onComplete: () => void }) => {
       } else if (providerId === 'google') {
         if (!store.geminiApiKey) throw new Error('Gemini API key is required');
         const chatData = await testChatCompletion(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${store.geminiApiKey}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${store.geminiApiKey}`,
           { contents: [{ parts: [{ text: '123+123' }] }] }
         );
         extractTextAndCheck(chatData.candidates?.[0]?.content?.parts?.[0]?.text || '');
@@ -318,17 +336,51 @@ export const StartupSetupUI = ({ onComplete }: { onComplete: () => void }) => {
       } else if (providerId === 'anthropic') {
         if (!store.anthropicApiKey) throw new Error('Claude API key is required');
         const chatData = await testChatCompletion('https://api.anthropic.com/v1/messages', {
-          model: 'claude-3-haiku-20240307', max_tokens: 50,
+          model: 'claude-haiku-5.5', max_tokens: 50,
           messages: [{ role: 'user', content: '123+123' }],
         }, { 'x-api-key': store.anthropicApiKey, 'anthropic-version': '2023-06-01' });
         extractTextAndCheck(chatData.content?.[0]?.text || '');
         setVerifiedProvider(providerId);
         store.setAIProvider(providerId);
         setVerificationSuccess('Claude key verified and passed the math test!');
+      } else if (providerId === 'openrouter') {
+        if (!store.openrouterApiKey) throw new Error('OpenRouter API key is required');
+        const modelsRes = await fetch('https://openrouter.ai/api/v1/models', {
+          headers: { 'Authorization': `Bearer ${store.openrouterApiKey}` }
+        });
+        if (!modelsRes.ok) throw new Error('Invalid OpenRouter API key.');
+        const modelsData = await modelsRes.json();
+        const models = modelsData.data?.map((m: any) => m.id) || [];
+        setFetchedModels(models.slice(0, 60));
+        const model = store.openrouterModel || 'openrouter/auto';
+        const chatData = await testChatCompletion('https://openrouter.ai/api/v1/chat/completions', {
+          model, messages: [{ role: 'user', content: '123+123' }], max_tokens: 50,
+        }, { 'Authorization': `Bearer ${store.openrouterApiKey}`, 'HTTP-Referer': 'https://aartiq.ponsrischool.in', 'X-Title': 'Aartiq' });
+        extractTextAndCheck(chatData.choices?.[0]?.message?.content || '');
+        setVerifiedProvider(providerId);
+        store.setAIProvider(providerId);
+        setVerificationSuccess('OpenRouter key verified and passed the math test!');
+      } else if (providerId === 'lmstudio') {
+        const base = (store.lmstudioBaseUrl || 'http://127.0.0.1:1234/v1').replace(/\/+$/, '');
+        const modelsRes = await fetch(`${base}/models`);
+        if (!modelsRes.ok) throw new Error('LM Studio server not reachable. Start it in the Developer tab.');
+        const modelsData = await modelsRes.json();
+        const models = modelsData.data?.map((m: any) => m.id) || [];
+        setFetchedModels(models);
+        if (!models.length) throw new Error('No models loaded in LM Studio. Load one first.');
+        const model = store.lmstudioModel || models[0];
+        const chatData = await testChatCompletion(`${base}/chat/completions`, {
+          model, messages: [{ role: 'user', content: '123+123' }], max_tokens: 50,
+        }, {});
+        extractTextAndCheck(chatData.choices?.[0]?.message?.content || '');
+        setVerifiedProvider(providerId);
+        store.setAIProvider(providerId);
+        if (!store.lmstudioModel) store.setLmstudioModel(model);
+        setVerificationSuccess(`LM Studio "${model}" connected and passed the math test!`);
       } else if (providerId === 'xai') {
         if (!store.xaiApiKey) throw new Error('xAI API key is required');
         const chatData = await testChatCompletion('https://api.x.ai/v1/chat/completions', {
-          model: 'grok-2', messages: [{ role: 'user', content: '123+123' }], max_tokens: 50,
+          model: 'grok-4.7', messages: [{ role: 'user', content: '123+123' }], max_tokens: 50,
         }, { 'Authorization': `Bearer ${store.xaiApiKey}` });
         extractTextAndCheck(chatData.choices?.[0]?.message?.content || '');
         setVerifiedProvider(providerId);
@@ -711,19 +763,22 @@ Please call the confirm_pairing tool with the following token to verify the Aart
                                 <div className="space-y-2">
                                   <label className="text-[10px] font-bold uppercase tracking-widest text-white/30">
                                     {provider.id === 'ollama' ? 'Ollama URL' :
-                                     provider.id === 'azure-openai' ? 'Azure Endpoint' : 'API Key'}
+                                     provider.id === 'azure-openai' ? 'Azure Endpoint' :
+                                     provider.id === 'lmstudio' ? 'LM Studio Base URL' : 'API Key'}
                                   </label>
                                   <div className="relative">
                                     <input
-                                      type={provider.id === 'ollama' || provider.id === 'azure-openai' ? 'text' : 'password'}
+                                      type={provider.id === 'ollama' || provider.id === 'azure-openai' || provider.id === 'lmstudio' ? 'text' : 'password'}
                                       value={
                                         provider.id === 'ollama' ? store.ollamaBaseUrl :
                                           provider.id === 'openai' ? store.openaiApiKey :
                                             provider.id === 'google' ? store.geminiApiKey :
                                               provider.id === 'anthropic' ? store.anthropicApiKey :
-                                                provider.id === 'groq' ? store.groqApiKey :
-                                                  provider.id === 'xai' ? store.xaiApiKey :
-                                                    provider.id === 'azure-openai' ? store.azureOpenaiEndpoint : ''
+                                                provider.id === 'openrouter' ? store.openrouterApiKey :
+                                                  provider.id === 'lmstudio' ? store.lmstudioBaseUrl :
+                                                    provider.id === 'groq' ? store.groqApiKey :
+                                                      provider.id === 'xai' ? store.xaiApiKey :
+                                                        provider.id === 'azure-openai' ? store.azureOpenaiEndpoint : ''
                                       }
                                       onChange={(e) => {
                                         const val = e.target.value;
@@ -731,13 +786,17 @@ Please call the confirm_pairing tool with the following token to verify the Aart
                                         if (provider.id === 'openai') store.setOpenaiApiKey(val);
                                         if (provider.id === 'google') store.setGeminiApiKey(val);
                                         if (provider.id === 'anthropic') store.setAnthropicApiKey(val);
+                                        if (provider.id === 'openrouter') store.setOpenrouterApiKey(val);
+                                        if (provider.id === 'lmstudio') store.setLmstudioBaseUrl(val);
                                         if (provider.id === 'groq') store.setGroqApiKey(val);
                                         if (provider.id === 'xai') store.setXaiApiKey(val);
                                         if (provider.id === 'azure-openai') store.setAzureOpenaiEndpoint(val);
                                       }}
                                       placeholder={
                                         provider.id === 'ollama' ? 'http://127.0.0.1:11434' :
-                                        provider.id === 'azure-openai' ? 'https://my-resource.openai.azure.com' : 'sk-...'
+                                        provider.id === 'lmstudio' ? 'http://127.0.0.1:1234/v1' :
+                                        provider.id === 'azure-openai' ? 'https://my-resource.openai.azure.com' :
+                                        provider.id === 'openrouter' ? 'sk-or-...' : 'sk-...'
                                       }
                                       className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm text-white placeholder-white/20 focus:border-sky-400/40 focus:ring-0"
                                     />

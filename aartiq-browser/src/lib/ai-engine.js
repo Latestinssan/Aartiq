@@ -43,12 +43,14 @@ class AartiqAiEngine {
     this.keys = {};
     this.ollamaBaseUrl = 'http://127.0.0.1:11434';
     this.azureOpenaiBaseUrl = '';
+    this.lmstudioBaseUrl = 'http://127.0.0.1:1234/v1';
   }
 
   configure(keys) {
     this.keys = { ...this.keys, ...keys };
     if (keys.OLLAMA_BASE_URL) this.ollamaBaseUrl = keys.OLLAMA_BASE_URL;
     if (keys.AZURE_OPENAI_BASE_URL) this.azureOpenaiBaseUrl = keys.AZURE_OPENAI_BASE_URL;
+    if (keys.LMSTUDIO_BASE_URL) this.lmstudioBaseUrl = keys.LMSTUDIO_BASE_URL;
   }
 
   _getKey(name) {
@@ -103,6 +105,12 @@ class AartiqAiEngine {
       case 'xai':       return this._chatXai({ message, model, systemPrompt, history, onChunk });
       case 'azure-openai': return this._chatAzureOpenAI({ message, model, systemPrompt, history, onChunk });
       case 'anthropic': return this._chatAnthropic({ message, model, systemPrompt, history, onChunk });
+      case 'openrouter':
+      case 'deepseek':
+      case 'mistral':
+      case 'vercel':
+      case 'lmstudio':
+        return this._chatOpenAICompatible({ provider: resolvedProvider, message, model, systemPrompt, history, onChunk });
       default:
         throw new Error(`Unsupported provider: ${resolvedProvider}`);
     }
@@ -227,7 +235,7 @@ class AartiqAiEngine {
     }
     contents.push({ role: 'user', parts: [{ text: message }] });
 
-    const targetModel = model || 'gemini-2.0-flash';
+    const targetModel = model || 'gemini-3.8-flash';
 
     // Build request body per official spec
     const requestBody = { contents };
@@ -311,7 +319,7 @@ class AartiqAiEngine {
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: model || 'gpt-4o',
+        model: model || 'gpt-6.3-astra',
         messages,
         max_tokens: 8192,
         stream: !!onChunk,
@@ -360,7 +368,7 @@ class AartiqAiEngine {
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: model || 'grok-4-fast-reasoning',
+        model: model || 'grok-4.7',
         messages,
         max_tokens: 8192,
         stream: !!onChunk,
@@ -388,6 +396,90 @@ class AartiqAiEngine {
       const data = await res.json();
       return data.choices?.[0]?.message?.content || '';
     }
+  }
+
+  // -------------------------------------------------------------------------
+  // Generic OpenAI-compatible providers (OpenRouter, DeepSeek, Mistral,
+  // Vercel AI Gateway)
+  // -------------------------------------------------------------------------
+  async _chatOpenAICompatible({ provider, message, model, systemPrompt, history, onChunk }) {
+    const configs = {
+      openrouter: {
+        key: 'OPENROUTER_API_KEY',
+        url: 'https://openrouter.ai/api/v1/chat/completions',
+        model: 'openrouter/auto',
+        headers: { 'HTTP-Referer': 'https://aartiq.ponsrischool.in', 'X-Title': 'Aartiq' },
+      },
+      deepseek: {
+        key: 'DEEPSEEK_API_KEY',
+        url: 'https://api.deepseek.com/v1/chat/completions',
+        model: 'deepseek-v4.1-flash',
+      },
+      mistral: {
+        key: 'MISTRAL_API_KEY',
+        url: 'https://api.mistral.ai/v1/chat/completions',
+        model: 'mistral-large-latest',
+      },
+      vercel: {
+        key: 'VERCEL_GATEWAY_API_KEY',
+        url: 'https://ai-gateway.vercel.sh/v1/chat/completions',
+        model: 'openai/gpt-6.3-astra',
+      },
+      lmstudio: {
+        key: 'LMSTUDIO_API_KEY',
+        url: `${this.lmstudioBaseUrl.replace(/\/$/, '')}/chat/completions`,
+        model: 'local-model',
+        optionalKey: true,
+      },
+    };
+
+    const cfg = configs[provider];
+    if (!cfg) throw new Error(`Unsupported provider: ${provider}`);
+
+    const apiKey = this._getKey(cfg.key);
+    if (!apiKey && !cfg.optionalKey) throw new Error(`${cfg.key} not configured`);
+
+    const messages = [];
+    if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+    for (const h of (history || [])) messages.push(h);
+    messages.push({ role: 'user', content: message });
+
+    const res = await fetch(cfg.url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(apiKey ? { 'Authorization': `Bearer ${apiKey}` } : {}),
+        ...(cfg.headers || {}),
+      },
+      body: JSON.stringify({
+        model: model || cfg.model,
+        messages,
+        max_tokens: 8192,
+        stream: !!onChunk,
+      }),
+    });
+
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(`${provider} API error ${res.status}: ${err}`);
+    }
+
+    if (onChunk) {
+      for await (const line of streamToLines(res.body)) {
+        if (!line.startsWith('data: ')) continue;
+        const jsonStr = line.substring(6).trim();
+        if (jsonStr === '[DONE]') break;
+        try {
+          const json = JSON.parse(jsonStr);
+          const content = json.choices?.[0]?.delta?.content;
+          if (content) onChunk(content);
+        } catch (e) {}
+      }
+      return '';
+    }
+
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content || '';
   }
 
   // -------------------------------------------------------------------------
@@ -453,7 +545,7 @@ class AartiqAiEngine {
     messages.push({ role: 'user', content: message });
 
     const body = {
-      model: model || 'claude-3-5-sonnet-latest',
+      model: model || 'claude-sonnet-5.6',
       max_tokens: 8192,
       messages,
     };

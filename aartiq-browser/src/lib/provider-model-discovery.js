@@ -5,6 +5,11 @@ const PROVIDER_LABELS = {
   anthropic: 'Anthropic Claude',
   groq: 'Groq',
   xai: 'xAI Grok',
+  openrouter: 'OpenRouter',
+  deepseek: 'DeepSeek',
+  mistral: 'Mistral AI',
+  vercel: 'Vercel AI Gateway',
+  lmstudio: 'LM Studio (Local)',
 };
 
 const PROVIDER_DOCS = {
@@ -14,6 +19,11 @@ const PROVIDER_DOCS = {
   anthropic: 'https://docs.anthropic.com/en/docs/about-claude/models',
   groq: 'https://console.groq.com/docs/api-reference',
   xai: 'https://docs.x.ai/docs/api-reference',
+  openrouter: 'https://openrouter.ai/docs',
+  deepseek: 'https://api-docs.deepseek.com/quick_start/pricing',
+  mistral: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+  vercel: 'https://vercel.com/docs/ai-gateway',
+  lmstudio: 'https://lmstudio.ai/docs/app/api/endpoints/openai',
 };
 
 const PROVIDER_API_KEY_STORE_KEYS = {
@@ -23,6 +33,10 @@ const PROVIDER_API_KEY_STORE_KEYS = {
   anthropic: 'anthropic_api_key',
   groq: 'groq_api_key',
   xai: 'xai_api_key',
+  openrouter: 'openrouter_api_key',
+  deepseek: 'deepseek_api_key',
+  mistral: 'mistral_api_key',
+  vercel: 'vercel_gateway_api_key',
 };
 
 const PROVIDER_MODEL_STORE_KEYS = {
@@ -32,47 +46,62 @@ const PROVIDER_MODEL_STORE_KEYS = {
   anthropic: 'anthropic_model',
   groq: 'groq_model',
   xai: 'xai_model',
+  openrouter: 'openrouter_model',
+  deepseek: 'deepseek_model',
+  mistral: 'mistral_model',
+  vercel: 'vercel_gateway_model',
+  lmstudio: 'lmstudio_model',
 };
 
+// Fallbacks are used until the live catalog is fetched. IDs track the current
+// OpenRouter catalog / provider docs (December 2026).
 const PROVIDER_FALLBACK_MODELS = {
-  google: 'gemini-2.5-pro',
-  'google-flash': 'gemini-2.5-flash',
-  openai: 'gpt-5.1',
-  anthropic: 'claude-sonnet-4-20250514',
-  groq: 'llama-3.3-70b-versatile',
-  xai: 'grok-4-fast-reasoning',
+  google: 'gemini-4-carbon',
+  'google-flash': 'gemini-3.8-flash',
+  openai: 'gpt-6.3-astra',
+  anthropic: 'claude-sonnet-5.6',
+  groq: 'openai/gpt-oss-120b',
+  xai: 'grok-4.7',
+  openrouter: 'openrouter/auto',
+  deepseek: 'deepseek-v4.1-flash',
+  mistral: 'mistral-large-latest',
+  vercel: 'openai/gpt-6.3-astra',
+  lmstudio: 'local-model',
 };
 
 const PROVIDER_PRIORITY = {
   google: [
-    'gemini-3-pro-preview',
-    'gemini-2.5-pro',
-    'gemini-pro-latest',
-    'gemini-2.5-flash',
-    'gemini-2.0-flash',
+    'gemini-4-carbon',
+    'gemini-4-neon',
+    'gemini-helium',
+    'gemini-4-hydrogen',
+    'gemini-3.8-flash',
+    'gemini-3.6-flash',
   ],
   'google-flash': [
-    'gemini-3-flash-preview',
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-flash-latest',
-    'gemini-2.0-flash',
+    'gemini-helium',
+    'gemini-3.8-flash',
+    'gemini-3.6-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
   ],
   openai: [
-    'gpt-5.1',
-    'gpt-5',
-    'gpt-5-mini',
-    'gpt-4.1',
-    'gpt-4o',
+    'gpt-6.3-astra',
+    'gpt-6.2-astra-pro',
+    'gpt-6.2-astra',
+    'gpt-6.2-sol-pro',
+    'gpt-6.2-sol',
+    'gpt-6.1-terra',
+    'gpt-6-luna-pro',
   ],
   anthropic: [
-    'claude-sonnet-4-20250514',
-    'claude-sonnet-4',
-    'claude-opus-4-1',
-    'claude-opus-4',
-    'claude-3-7-sonnet-latest',
-    'claude-3-7-sonnet',
-    'claude-3-5-haiku-latest',
+    'claude-opus-5.6',
+    'claude-sonnet-5.6',
+    'claude-fable-5.2',
+    'claude-mythos-5.2',
+    'claude-haiku-5.5',
+    'claude-sonnet-5.5',
+    'claude-opus-5.5',
   ],
   groq: [
     'openai/gpt-oss-120b',
@@ -83,13 +112,53 @@ const PROVIDER_PRIORITY = {
     'gemma2-9b-it',
   ],
   xai: [
+    'grok-4.7',
+    'grok-4.6',
+    'grok-4.5',
+    'grok-4.3',
+    'grok-4.20',
     'grok-4-fast-reasoning',
-    'grok-4-fast-non-reasoning',
-    'grok-4.20-beta-latest-non-reasoning',
     'grok-4',
-    'grok-4-0709',
-    'grok-3',
-    'grok-2',
+  ],
+  openrouter: [
+    'openrouter/auto',
+    'anthropic/claude-sonnet-5.6',
+    'openai/gpt-6.3-astra',
+    'google/gemini-4-carbon',
+    'x-ai/grok-4.7',
+    'deepseek/deepseek-v4.1-flash',
+    'meta/muse-glimmer-1.5',
+  ],
+  deepseek: [
+    'deepseek-v4-pro',
+    'deepseek-v4.1-flash',
+    'deepseek-v4-flash',
+    'deepseek-v3.2',
+    'deepseek-chat',
+  ],
+  mistral: [
+    'mistral-large-latest',
+    'mistral-medium-latest',
+    'mistral-small-latest',
+    'codestral-latest',
+    'ministral-8b-latest',
+    'mistral-5-flash',
+    'mistral-5-nano',
+  ],
+  vercel: [
+    'openai/gpt-6.3-astra',
+    'anthropic/claude-sonnet-5.6',
+    'google/gemini-4-carbon',
+    'xai/grok-4.7',
+    'deepseek/deepseek-v4.1-flash',
+    'openrouter/auto',
+  ],
+  lmstudio: [
+    'meta/muse-glimmer-1.5',
+    'qwen/qwen3.8-27b',
+    'deepseek/deepseek-v4.1-flash',
+    'google/gemma',
+    'mistralai/mistral-small',
   ],
 };
 
@@ -123,6 +192,40 @@ const isTextModelCandidate = (providerId, modelId = '') => {
 
   if (providerId === 'groq') {
     return !id.includes('whisper') && !id.includes('tts') && !id.includes('playai');
+  }
+
+  if (providerId === 'openrouter') {
+    return (
+      !id.includes(':batch') &&
+      !id.includes('embedding') &&
+      !id.includes('moderation') &&
+      !id.includes('whisper') &&
+      !id.includes('tts') &&
+      !id.includes('image') &&
+      !id.includes('audio')
+    );
+  }
+
+  if (providerId === 'deepseek') {
+    return id.startsWith('deepseek-') && !id.includes('embedding');
+  }
+
+  if (providerId === 'mistral') {
+    return (
+      !id.includes('embed') &&
+      !id.includes('moderation') &&
+      !id.includes('ocr') &&
+      !id.includes('audio') &&
+      !id.includes('tts')
+    );
+  }
+
+  if (providerId === 'vercel') {
+    return !id.includes('embedding') && !id.includes('image') && !id.includes('audio') && !id.includes(':batch');
+  }
+
+  if (providerId === 'lmstudio') {
+    return !id.includes('embed') && !id.includes('image') && !id.includes('audio');
   }
 
   return true;
@@ -179,10 +282,10 @@ const normalizeOpenAIStyleModels = (providerId, payload = {}) => {
     items
       .map((model) => ({
         id: model.id,
-        label: model.id,
+        label: model.name || model.id,
         ownedBy: model.owned_by,
         created: typeof model.created === 'number' ? model.created * 1000 : null,
-        contextWindow: model.context_window || null,
+        contextWindow: model.context_length || model.context_window || null,
       }))
       .filter((model) => isTextModelCandidate(providerId, model.id))
   );
@@ -238,64 +341,40 @@ const buildCatalog = (providerId, models = [], source = 'official-api') => ({
   source,
 });
 
+const requireApiKeyResult = (providerId, message) => ({
+  success: false,
+  providerId,
+  providerName: PROVIDER_LABELS[providerId],
+  docsUrl: PROVIDER_DOCS[providerId],
+  requiresApiKey: true,
+  models: [],
+  recommendedModel: PROVIDER_FALLBACK_MODELS[providerId],
+  error: message || `API key required to fetch ${PROVIDER_LABELS[providerId]} models.`,
+});
+
 const fetchProviderModelCatalog = async (providerId, { apiKey } = {}) => {
   if (!PROVIDER_LABELS[providerId]) {
     throw new Error(`Unsupported provider: ${providerId}`);
   }
 
   if (providerId === 'google' || providerId === 'google-flash') {
-    if (!apiKey) {
-      return {
-        success: false,
-        providerId,
-        providerName: PROVIDER_LABELS[providerId],
-        docsUrl: PROVIDER_DOCS[providerId],
-        requiresApiKey: true,
-        models: [],
-        recommendedModel: PROVIDER_FALLBACK_MODELS[providerId],
-        error: 'API key required to fetch Gemini models.',
-      };
-    }
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch Gemini models.');
 
     const payload = await fetchJson(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
     return buildCatalog(providerId, normalizeGeminiModels(payload, providerId));
   }
 
   if (providerId === 'openai') {
-    if (!apiKey) {
-      return {
-        success: false,
-        providerId,
-        providerName: PROVIDER_LABELS[providerId],
-        docsUrl: PROVIDER_DOCS[providerId],
-        requiresApiKey: true,
-        models: [],
-        recommendedModel: PROVIDER_FALLBACK_MODELS[providerId],
-        error: 'API key required to fetch OpenAI models.',
-      };
-    }
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch OpenAI models.');
 
     const payload = await fetchJson('https://api.openai.com/v1/models', {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: { Authorization: `Bearer ${apiKey}` },
     });
     return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload));
   }
 
   if (providerId === 'anthropic') {
-    if (!apiKey) {
-      return {
-        success: false,
-        providerId,
-        providerName: PROVIDER_LABELS[providerId],
-        docsUrl: PROVIDER_DOCS[providerId],
-        requiresApiKey: true,
-        models: [],
-        recommendedModel: PROVIDER_FALLBACK_MODELS[providerId],
-        error: 'API key required to fetch Anthropic models.',
-      };
-    }
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch Anthropic models.');
 
     const payload = await fetchJson('https://api.anthropic.com/v1/models', {
       headers: {
@@ -307,47 +386,62 @@ const fetchProviderModelCatalog = async (providerId, { apiKey } = {}) => {
   }
 
   if (providerId === 'groq') {
-    if (!apiKey) {
-      return {
-        success: false,
-        providerId,
-        providerName: PROVIDER_LABELS[providerId],
-        docsUrl: PROVIDER_DOCS[providerId],
-        requiresApiKey: true,
-        models: [],
-        recommendedModel: PROVIDER_FALLBACK_MODELS[providerId],
-        error: 'API key required to fetch Groq models.',
-      };
-    }
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch Groq models.');
 
     const payload = await fetchJson('https://api.groq.com/openai/v1/models', {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: { Authorization: `Bearer ${apiKey}` },
     });
     return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload));
   }
 
   if (providerId === 'xai') {
-    if (!apiKey) {
-      return {
-        success: false,
-        providerId,
-        providerName: PROVIDER_LABELS[providerId],
-        docsUrl: PROVIDER_DOCS[providerId],
-        requiresApiKey: true,
-        models: [],
-        recommendedModel: PROVIDER_FALLBACK_MODELS[providerId],
-        error: 'API key required to fetch xAI models.',
-      };
-    }
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch xAI models.');
 
     const payload = await fetchJson('https://api.x.ai/v1/models', {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: { Authorization: `Bearer ${apiKey}` },
     });
     return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload));
+  }
+
+  if (providerId === 'openrouter') {
+    // OpenRouter's model catalog is public; a key is optional and only
+    // improves rate limits.
+    const headers = apiKey ? { Authorization: `Bearer ${apiKey}` } : {};
+    const payload = await fetchJson('https://openrouter.ai/api/v1/models', { headers });
+    return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload));
+  }
+
+  if (providerId === 'deepseek') {
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch DeepSeek models.');
+
+    const payload = await fetchJson('https://api.deepseek.com/models', {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload));
+  }
+
+  if (providerId === 'mistral') {
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch Mistral models.');
+
+    const payload = await fetchJson('https://api.mistral.ai/v1/models', {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload));
+  }
+
+  if (providerId === 'vercel') {
+    if (!apiKey) return requireApiKeyResult(providerId, 'API key required to fetch Vercel AI Gateway models.');
+
+    const payload = await fetchJson('https://ai-gateway.vercel.sh/v1/models', {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload));
+  }
+
+  if (providerId === 'lmstudio') {
+    // LM Studio's local OpenAI-compatible server needs no API key.
+    const payload = await fetchJson('http://127.0.0.1:1234/v1/models');
+    return buildCatalog(providerId, normalizeOpenAIStyleModels(providerId, payload), 'local-server');
   }
 
   return {
@@ -368,6 +462,7 @@ module.exports = {
   PROVIDER_FALLBACK_MODELS,
   PROVIDER_LABELS,
   PROVIDER_MODEL_STORE_KEYS,
+  PROVIDER_PRIORITY,
   fetchProviderModelCatalog,
   getProviderApiKeyStoreKey: (providerId) => PROVIDER_API_KEY_STORE_KEYS[providerId],
   getProviderDocsUrl: (providerId) => PROVIDER_DOCS[providerId] || '',

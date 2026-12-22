@@ -21,11 +21,17 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
   const prevStep = () => setStep(s => Math.max(s - 1, 1));
 
   const providers = [
-    { name: 'Google Gemini', url: 'https://aistudio.google.com/app/apikey', icon: <img src="/ai-logos/gemini.svg" className="w-4 h-4 object-contain" />, desc: 'Best overall performance & free tier' },
-    { name: 'OpenAI (GPT-4)', url: 'https://platform.openai.com/api-keys', icon: <img src="/ai-logos/chatgpt.png" className="w-4 h-4 object-contain" />, desc: 'Industry standard for reasoning' },
-    { name: 'Anthropic Claude', url: 'https://console.anthropic.com/settings/keys', icon: <img src="/ai-logos/claude.webp" className="w-4 h-4 object-contain" />, desc: 'Superior for coding & long context' },
-    { name: 'Ollama (Local)', url: 'https://ollama.com/download', icon: <img src="/ai-logos/ollama.png" className="w-4 h-4 object-contain" />, desc: 'Private and free local inference' },
+    { name: 'Google Gemini 4', url: 'https://aistudio.google.com/app/apikey', icon: <img src="/ai-logos/gemini.svg" className="w-4 h-4 object-contain" />, desc: 'Gemini 4 Carbon / Neon / Helium · free tier' },
+    { name: 'OpenAI (GPT-6.3)', url: 'https://platform.openai.com/api-keys', icon: <img src="/ai-logos/chatgpt.png" className="w-4 h-4 object-contain" />, desc: 'Latest GPT-6 reasoning family' },
+    { name: 'Anthropic Claude 5.6', url: 'https://console.anthropic.com/settings/keys', icon: <img src="/ai-logos/claude.webp" className="w-4 h-4 object-contain" />, desc: 'Superior for coding & long context' },
+    { name: 'OpenRouter', url: 'https://openrouter.ai/keys', icon: <span className="text-sm">🧭</span>, desc: 'Hundreds of models with one key' },
+    { name: 'DeepSeek', url: 'https://platform.deepseek.com/api_keys', icon: <span className="text-sm">🐋</span>, desc: 'Strong reasoning & coding models' },
+    { name: 'Mistral AI', url: 'https://console.mistral.ai/api-keys', icon: <span className="text-sm">🌬️</span>, desc: 'European frontier models' },
+    { name: 'Vercel AI Gateway', url: 'https://vercel.com/dashboard/ai-gateway/api-keys', icon: <span className="text-sm">▲</span>, desc: 'One gateway to every major provider' },
     { name: 'xAI (Grok)', url: 'https://console.x.ai/', icon: <img src="/ai-logos/Grok.png" className="w-4 h-4 object-contain" />, desc: 'Latest real-time intelligence' },
+    { name: 'Groq', url: 'https://console.groq.com/keys', icon: <span className="text-sm">⚡</span>, desc: 'Very fast open-model inference' },
+    { name: 'LM Studio (Local)', url: 'https://lmstudio.ai/', icon: <span className="text-sm">🖥️</span>, desc: 'Run GGUF models locally, no key needed' },
+    { name: 'Ollama (Local)', url: 'https://ollama.com/download', icon: <img src="/ai-logos/ollama.png" className="w-4 h-4 object-contain" />, desc: 'Private and free local inference' },
   ];
 
   return (
@@ -182,6 +188,21 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
                   </a>
                 </div>
 
+                <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+                  <div className="text-[10px] font-black text-white/40 uppercase">Or use LM Studio</div>
+                  <p className="text-[10px] text-white/60 leading-relaxed">
+                    LM Studio also serves an OpenAI-compatible API locally. Load a model, open the Developer tab, start the server (default <span className="font-mono text-sky-300">http://127.0.0.1:1234</span>), then select <strong>LM Studio</strong> in Aartiq's Intelligence Settings.
+                  </p>
+                  <a 
+                    href="https://lmstudio.ai/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full py-2 bg-white/5 border border-white/10 rounded-lg text-[10px] font-black uppercase text-white hover:bg-white/10 transition-all"
+                  >
+                    <Download size={14} /> Download LM Studio
+                  </a>
+                </div>
+
                 <div className="p-3 rounded-xl bg-blue-500/5 border border-blue-500/10 flex items-start gap-3">
                   <Info size={14} className="text-blue-400 flex-shrink-0 mt-0.5" />
                   <p className="text-[9px] text-blue-400/80 leading-relaxed font-medium">
@@ -227,6 +248,15 @@ const AISetupGuide: React.FC<AISetupGuideProps> = ({ onClose, onComplete }) => {
                     placeholder="OpenAI API Key (Optional)"
                     className="w-full bg-black/40 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-[11px] text-white focus:outline-none focus:border-deep-space-accent-neon/50 transition-all"
                     onChange={(e) => window.electronAPI && window.dispatchEvent(new CustomEvent('update-api-key', { detail: { provider: 'openai', key: e.target.value } }))}
+                  />
+                </div>
+                <div className="relative">
+                  <Key size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/20" />
+                  <input 
+                    type="password" 
+                    placeholder="OpenRouter API Key (Optional)"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-[11px] text-white focus:outline-none focus:border-deep-space-accent-neon/50 transition-all"
+                    onChange={(e) => window.electronAPI && window.dispatchEvent(new CustomEvent('update-api-key', { detail: { provider: 'openrouter', key: e.target.value } }))}
                   />
                 </div>
               </div>
