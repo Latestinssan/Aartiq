@@ -1,7 +1,7 @@
 cask "aartiq" do
-  version "0.3.8"
-  sha256 arm:   "503530201d778510ebe13e2252dff0024f016100b89c114fc5092b7935f49aec",
-         intel: "edcc5b4738039e62f5d88325ee26fbfe78586eb791b9a4a07fa46b6884cb81fe"
+  version "0.3.10"
+  sha256 arm:   "fd801f0695d76594cb20bae32f2973ff6067e621943f479983ef1b57174cc8be",
+         intel: "3eecd8021a4238d3c5ff93e62b16dcd4078f676cf02dd31e862059b671b8ff51"
 
   on_arm do
     url "https://github.com/Latestinssan/Aartiq/releases/download/v#{version}/Aartiq-#{version}-arm64.dmg"
